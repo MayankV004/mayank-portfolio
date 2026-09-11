@@ -79,7 +79,7 @@ export function CustomCursor() {
       />
       <div 
         ref={followerRef} 
-        className="fixed top-0 left-0 w-8 h-8 border border-white/50 rounded-full pointer-events-none z-[9998] hidden md:block" 
+        className="fixed top-0 left-0 w-8 h-8 border border-primary/60 shadow-[0_0_12px_rgba(0,255,135,0.3)] rounded-full pointer-events-none z-[9998] hidden md:block" 
         style={{ transform: "translate(-50%, -50%)" }}
       />
     </>

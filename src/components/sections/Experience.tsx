@@ -135,7 +135,7 @@ export function Experience() {
                     <h3 className="font-syne text-3xl md:text-5xl font-extrabold tracking-tighter leading-none mb-1 text-foreground">
                       {exp.company}
                     </h3>
-                    <p className="text-xl md:text-2xl font-serif italic text-primary/90">
+                    <p className="text-xl md:text-2xl font-serif italic text-primary">
                       {exp.role}
                     </p>
                   </div>
@@ -147,7 +147,7 @@ export function Experience() {
                         <div key={pIdx} className="flex flex-col gap-2">
                           {/* Project heading */}
                           <p className="text-base md:text-lg font-bold text-foreground flex items-center gap-2">
-                            <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-primary inline-block shadow-[0_0_6px_rgba(0,255,135,0.7)]" />
                             {project.heading}
                           </p>
                           {/* Project bullets */}
@@ -187,7 +187,7 @@ export function Experience() {
                           href={link.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="group/link inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-foreground transition-colors duration-200"
+                          className="group/link inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors duration-200"
                         >
                           <link.icon className="w-3.5 h-3.5" />
                           {link.label}

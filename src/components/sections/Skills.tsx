@@ -117,12 +117,10 @@ const SKILL_CATEGORIES: SkillCategory[] = [
 
 export function Skills() {
   const sectionRef = useRef<HTMLElement>(null);
-  const blobRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useMultiParallax(
     [
-      { ref: blobRef as React.RefObject<HTMLElement>, yPercent: 30 },
       { ref: headingRef as React.RefObject<HTMLElement>, yPercent: -10 },
     ],
     sectionRef as React.RefObject<HTMLElement>,
@@ -183,13 +181,6 @@ export function Skills() {
       id="skills"
       className="py-24 md:py-32 bg-secondary/20 min-h-screen flex items-center relative overflow-hidden"
     >
-      {/* Parallax background blob */}
-      <div
-        ref={blobRef}
-        className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"
-      />
-      <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-primary/3 rounded-full blur-[100px] pointer-events-none" />
-
       <div className="container px-4 md:px-12 mx-auto max-w-8xl relative z-10">
         <div className="flex flex-col mb-16 md:mb-24">
           <h2
@@ -198,7 +189,7 @@ export function Skills() {
           >
             Skills
           </h2>
-          <div className="h-[1px] w-full max-w-[200px] bg-primary mb-6" />
+          <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6" />
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl">
             A comprehensive overview of my technical expertise, categorized by domain to help
             recruiters easily find what they are looking for.
@@ -222,7 +213,7 @@ export function Skills() {
                 <p className="text-muted-foreground text-xs uppercase tracking-widest">
                   {category.subtitle}
                 </p>
-                <div className="mt-3 h-px w-12 bg-primary/50" />
+                <div className="mt-3 h-px w-12 bg-primary/60" />
               </div>
 
               {/* Borderless skill icons */}

@@ -44,10 +44,10 @@ export function Education() {
               Indian Institute of Information Technology, Kottayam
             </h3>
             
-            <div className="h-[1px] w-full max-w-sm bg-primary/20"></div>
+            <div className="h-[1px] w-full max-w-sm bg-primary/40 shadow-[0_0_8px_rgba(0,255,135,0.3)]"></div>
 
             <div className="space-y-6">
-              <h4 className="font-serif italic text-3xl md:text-4xl text-primary/90 opacity-90">
+              <h4 className="font-serif italic text-3xl md:text-4xl text-primary">
                 B.Tech in Computer Science and Engineering
               </h4>
               <p className="max-w-2xl text-muted-foreground text-lg md:text-xl leading-relaxed">
@@ -70,9 +70,9 @@ export function Education() {
             
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">Academic Performance</p>
-              <div className="inline-flex items-center gap-3 px-4 py-3 bg-primary/10 rounded-sm">
+              <div className="inline-flex items-center gap-3 px-4 py-3 bg-primary/10 border border-primary/20 rounded-sm shadow-[0_0_15px_rgba(0,255,135,0.15)]">
                 <span className="font-syne font-bold text-3xl text-primary leading-none">8.92</span>
-                <span className="font-mono text-sm text-primary/70">/10.0 CGPA</span>
+                <span className="font-mono text-sm text-primary/80">/10.0 CGPA</span>
               </div>
             </div>
           </div>

@@ -242,7 +242,7 @@ export function CodingProfiles() {
           <h2 className="font-syne text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-4 text-foreground">
             Coding Profiles
           </h2>
-          <div className="h-[1px] w-full max-w-[200px] bg-primary mb-6"></div>
+          <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6"></div>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl font-sans">
             Passionate about problem solving and competitive programming. Live metrics synced automatically.
           </p>

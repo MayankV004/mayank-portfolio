@@ -103,7 +103,7 @@ export function Certifications() {
       <div className="container px-4 md:px-12 mx-auto max-w-7xl">
         <div ref={headingRef} className="flex flex-col mb-16 md:mb-24 text-center items-center">
           <h2 className="font-syne text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-4 text-foreground">Achievements & Certifications</h2>
-          <div className="h-[1px] w-full max-w-[200px] bg-primary mb-6"></div>
+          <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6"></div>
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl">
             My continuous learning journey and achievements across various domains.
           </p>
@@ -115,9 +115,9 @@ export function Certifications() {
               key={idx}
               ref={el => { cardsRef.current[idx] = el; }}
             >
-              <Card className="bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 transition-all duration-300 h-full flex flex-col group">
+              <Card className="bg-card/50 backdrop-blur-sm border-border/50 hover:border-primary/50 hover:shadow-[0_0_20px_rgba(0,255,135,0.15)] transition-all duration-300 h-full flex flex-col group">
                 <CardHeader>
-                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-4 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground transition-all duration-300">
+                  <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-4 group-hover:scale-110 group-hover:bg-primary group-hover:text-primary-foreground group-hover:shadow-[0_0_15px_rgba(0,255,135,0.4)] transition-all duration-300">
                     {cert.icon}
                   </div>
                   <CardTitle className="text-2xl font-syne group-hover:text-primary transition-colors">{cert.title}</CardTitle>

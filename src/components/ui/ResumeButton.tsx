@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 
 const RESUME_URL =
-  "https://drive.google.com/file/d/1SC2w2tIJf20S8MAAdPdNMMyOHz8tcVVE/view?usp=sharing";
+  "https://drive.google.com/file/d/1nqeQXYqYe2t1p4U_lzEwOCLmgO7xNstw/view?usp=sharing";
 
 export function ResumeButton() {
   const [isHovered, setIsHovered] = useState(false);
@@ -17,17 +17,17 @@ export function ResumeButton() {
       rel="noopener noreferrer"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="relative inline-flex h-12 overflow-hidden rounded-sm p-[1px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background group"
+      className="relative inline-flex h-12 overflow-hidden rounded-sm p-[1px] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background group shadow-[0_0_15px_rgba(0,255,135,0.25)] hover:shadow-[0_0_25px_rgba(0,255,135,0.5)] transition-all duration-300"
       whileTap={{ scale: 0.95 }}
     >
-      {/* ── Spinning Subtle Gradient Border ── */}
-      <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] opacity-70 transition-opacity duration-500 group-hover:opacity-100 dark:bg-[conic-gradient(from_90deg_at_50%_50%,#111_0%,#333_50%,#111_100%)]" />
+      {/* ── Spinning Cyber Lime Gradient Accent Border ── */}
+      <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#00FF87_0%,#ffffff_35%,#059669_70%,#00FF87_100%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
       {/* ── Inner Background and Content ── */}
-      <span className="relative flex h-full w-full items-center justify-center gap-2 rounded-sm bg-foreground px-6 text-sm font-medium text-background transition-all duration-300 hover:bg-foreground/90 hover:text-background/80">
-        <span className="font-syne font-semibold tracking-wide">Resume</span>
+      <span className="relative flex h-full w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 text-sm font-syne font-bold text-primary-foreground transition-all duration-300 group-hover:bg-primary/90">
+        <span className="tracking-wide">Resume</span>
         
-        <div className="relative h-4 w-4 overflow-hidden flex items-center justify-center">
+        <div className="relative h-4 w-4 overflow-hidden flex items-center justify-center text-primary-foreground">
           <motion.div
             initial={false}
             animate={{ 
@@ -35,9 +35,9 @@ export function ResumeButton() {
               opacity: isHovered ? 0 : 1
             }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="absolute"
+            className="absolute text-primary-foreground"
           >
-            <Download size={16} />
+            <Download size={16} strokeWidth={2.2} />
           </motion.div>
           
           <motion.div
@@ -47,9 +47,9 @@ export function ResumeButton() {
               opacity: isHovered ? 1 : 0
             }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="absolute"
+            className="absolute text-primary-foreground"
           >
-            <ArrowRight size={16} />
+            <ArrowRight size={16} strokeWidth={2.2} />
           </motion.div>
         </div>
       </span>

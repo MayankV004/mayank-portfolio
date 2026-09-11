@@ -29,7 +29,7 @@ export function Header() {
           href="/"
           className="text-2xl font-display font-bold tracking-tighter"
         >
-          Mayank Verma<span className="text-primary">.</span>
+          Mayank Verma<span className="text-primary drop-shadow-[0_0_8px_rgba(0,255,135,0.8)]">.</span>
         </Link>
         <MagneticButton>
           <ResumeButton />

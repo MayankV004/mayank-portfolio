@@ -31,7 +31,7 @@ const PROJECTS = [
       "OpenTelemetry",
     ],
     date: "Aug 2026",
-    link: "https://oa-prep.vercel.app",
+    link: "https://www.bigoprep.tech",
     github: "https://github.com/MayankV004/OA-prep",
   },
   {
@@ -200,7 +200,7 @@ function ProjectPopup({
         style={{ scrollbarWidth: "none" }}
       >
         {/* ── Gradient accent bar at top ── */}
-        <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-2xl bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+        <div className="absolute top-0 left-0 right-0 h-[2px] rounded-t-2xl bg-gradient-to-r from-transparent via-primary to-transparent" />
 
         {/* ── Ambient glow ── */}
         <div
@@ -280,7 +280,7 @@ function ProjectPopup({
                 <li key={i} className="flex gap-4 items-start">
                   {/* Numbered accent circle */}
                   <span
-                    className="shrink-0 w-5 h-5 rounded-full border border-white/15 bg-white/5 flex items-center justify-center font-mono text-[9px] text-zinc-400 mt-0.5"
+                    className="shrink-0 w-5 h-5 rounded-full border border-primary/30 bg-primary/10 flex items-center justify-center font-mono text-[9px] text-primary mt-0.5"
                   >
                     {i + 1}
                   </span>
@@ -304,7 +304,7 @@ function ProjectPopup({
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 font-mono text-xs text-zinc-300 hover:text-white transition-all duration-200"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/50 font-mono text-xs text-zinc-300 hover:text-primary transition-all duration-200"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   Live Site
@@ -314,7 +314,7 @@ function ProjectPopup({
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white text-black hover:bg-white/90 font-mono text-xs font-semibold transition-all duration-200"
+                className="group flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_rgba(0,255,135,0.35)] font-mono text-xs font-semibold transition-all duration-200"
               >
                 <svg className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
@@ -390,7 +390,7 @@ export function Projects() {
 
                 <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
                   <div className="flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8 flex-1">
-                    <span className="font-mono text-muted-foreground/40 text-xl md:text-5xl font-light transition-colors group-hover:text-primary/60">
+                    <span className="font-mono text-muted-foreground/40 text-xl md:text-5xl font-light transition-colors group-hover:text-primary">
                       {project.id}
                     </span>
                     <div className="space-y-2">
@@ -411,7 +411,7 @@ export function Projects() {
                       {project.tags.slice(0, 3).map((tag) => (
                         <span
                           key={tag}
-                          className="font-mono text-xs px-3 py-1 rounded-full border border-border text-muted-foreground group-hover:border-primary/30 group-hover:text-foreground transition-colors bg-background/50 backdrop-blur-sm"
+                          className="font-mono text-xs px-3 py-1 rounded-full border border-border text-muted-foreground group-hover:border-primary/40 group-hover:text-foreground transition-colors bg-background/50 backdrop-blur-sm"
                         >
                           {tag}
                         </span>
@@ -423,7 +423,7 @@ export function Projects() {
                       )}
                     </div>
 
-                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary transition-all duration-300 shrink-0 group-hover:scale-110 bg-background">
+                    <div className="w-12 h-12 md:w-16 md:h-16 rounded-full border border-border flex items-center justify-center group-hover:bg-primary group-hover:border-primary group-hover:shadow-[0_0_20px_rgba(0,255,135,0.4)] transition-all duration-300 shrink-0 group-hover:scale-110 bg-background">
                       <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6 text-foreground group-hover:text-primary-foreground group-hover:rotate-45 transition-all duration-300" />
                     </div>
                   </div>

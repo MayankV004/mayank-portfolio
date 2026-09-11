@@ -83,7 +83,7 @@ export function About() {
       <div className="container px-4 md:px-6 mx-auto">
         {/* ── Full-width headline ── */}
         <div className="border-b border-zinc-800 pb-10 mb-12">
-          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-4">
+          <p className="text-xs font-mono uppercase tracking-widest text-primary/80 mb-4">
             {"// About me"}
           </p>
           <h2

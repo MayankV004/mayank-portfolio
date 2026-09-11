@@ -51,7 +51,6 @@ export function Contact() {
   const headingRef = useRef<HTMLDivElement>(null);
   const emailRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<(HTMLAnchorElement | null)[]>([]);
-  const blobRef = useRef<HTMLDivElement>(null);
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -79,14 +78,7 @@ export function Contact() {
         });
       }
 
-      // Blob drift
-      if (blobRef.current) {
-        gsap.to(blobRef.current, {
-          yPercent: 20,
-          ease: "none",
-          scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: 1, invalidateOnRefresh: true },
-        });
-      }
+
 
       // Email centerpiece reveal
       if (emailRef.current) {
@@ -130,18 +122,12 @@ export function Contact() {
       id="contact"
       className="py-24 md:py-32 bg-background relative overflow-hidden"
     >
-      {/* Parallax blob */}
-      <div
-        ref={blobRef}
-        className="absolute -bottom-40 -left-40 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"
-      />
-
       <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
 
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-6">
           <div ref={headingRef} className="max-w-2xl">
-            <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-4">
+            <p className="text-xs font-mono uppercase tracking-widest text-primary/80 mb-4">
               {"// Get in touch"}
             </p>
             <h2 className="font-syne text-6xl md:text-8xl lg:text-[9rem] font-bold tracking-tighter uppercase leading-none mb-6">
@@ -155,8 +141,8 @@ export function Contact() {
 
           <div className="hidden md:flex items-center gap-2.5 font-mono text-sm text-muted-foreground border border-border px-4 py-2 rounded-full shrink-0">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-primary shadow-[0_0_6px_rgba(0,255,135,0.8)]" />
             </span>
             Open to opportunities
           </div>
@@ -171,7 +157,7 @@ export function Contact() {
             >
               <span className="relative">
                 {EMAIL}
-                <span className="absolute left-0 -bottom-1 md:-bottom-2 h-0.5 md:h-0.75 w-full bg-foreground scale-x-0 origin-left group-hover/email:scale-x-100 transition-transform duration-500 ease-out" />
+                <span className="absolute left-0 -bottom-1 md:-bottom-2 h-0.5 md:h-0.75 w-full bg-primary scale-x-0 origin-left group-hover/email:scale-x-100 transition-transform duration-500 ease-out shadow-[0_0_8px_rgba(0,255,135,0.6)]" />
               </span>
               <ArrowUpRight className="w-8 h-8 md:w-12 md:h-12 shrink-0 transition-transform duration-300 group-hover/email:translate-x-2 group-hover/email:-translate-y-2" />
             </a>
@@ -226,7 +212,7 @@ export function Contact() {
                 <span className="hidden sm:inline font-mono text-xs md:text-sm text-muted-foreground group-hover/row:text-foreground transition-colors duration-300">
                   {channel.handle}
                 </span>
-                <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6 text-muted-foreground/50 group-hover/row:text-foreground group-hover/row:translate-x-1 group-hover/row:-translate-y-1 transition-all duration-300 shrink-0" />
+                <ArrowUpRight className="w-5 h-5 md:w-6 md:h-6 text-muted-foreground/50 group-hover/row:text-primary group-hover/row:translate-x-1 group-hover/row:-translate-y-1 transition-all duration-300 shrink-0" />
               </div>
             </a>
           ))}

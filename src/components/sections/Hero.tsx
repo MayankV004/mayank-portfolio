@@ -12,16 +12,12 @@ import { useMultiParallax } from "@/hooks/useParallax";
 import GlareHover from "@/components/GlareHover";
 export function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
-  const blobTopRef = useRef<HTMLDivElement>(null);
-  const blobBottomRef = useRef<HTMLDivElement>(null);
   const portraitRef = useRef<HTMLDivElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
 
-  // Blob drift — opposite directions for depth
+  // Parallax depth
   useMultiParallax(
     [
-      { ref: blobTopRef, yPercent: -25 },
-      { ref: blobBottomRef, yPercent: 25 },
       { ref: portraitRef, yPercent: 12 },
       { ref: textRef, yPercent: -8 },
     ],
@@ -50,10 +46,6 @@ export function Hero() {
 
   return (
     <section ref={sectionRef} id="home" className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden bg-background pt-20">
-      
-      {/* Minimal Background Gradients */}
-      <div ref={blobTopRef} className="absolute top-0 right-0 w-[50vw] h-[50vw] bg-primary/5 rounded-full blur-[150px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
-      <div ref={blobBottomRef} className="absolute bottom-0 left-0 w-[50vw] h-[50vw] bg-primary/5 rounded-full blur-[150px] translate-y-1/2 -translate-x-1/3 pointer-events-none" />
 
       {/* SVG Noise Texture Overlay */}
       <div 
@@ -76,6 +68,8 @@ export function Hero() {
               borderRadius="0px"
               borderColor="transparent"
               background="transparent"
+              glareColor="#00FF87"
+              glareOpacity={0.22}
               className="w-full h-full"
             >
               <Image 
@@ -90,8 +84,8 @@ export function Hero() {
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-60" />
               
               {/* Minimal Decorative Corners */}
-              <div className="absolute top-4 left-4 w-4 h-4 border-t border-l border-primary/50" />
-              <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-primary/50" />
+              <div className="absolute top-4 left-4 w-4 h-4 border-t border-l border-primary shadow-[0_0_8px_rgba(0,255,135,0.4)]" />
+              <div className="absolute bottom-4 right-4 w-4 h-4 border-b border-r border-primary shadow-[0_0_8px_rgba(0,255,135,0.4)]" />
             </GlareHover>
           </motion.div>
 
@@ -102,7 +96,7 @@ export function Hero() {
             className="absolute -left-8 bottom-12 hidden lg:flex flex-col items-center gap-4 bg-background/80 backdrop-blur-sm border border-border p-4 rounded-sm shadow-xl"
           >
             <span className="text-[10px] uppercase font-mono tracking-widest text-muted-foreground rotate-180" style={{ writingMode: 'vertical-rl' }}>Scroll Down</span>
-            <div className="w-[1px] h-12 bg-primary/30" />
+            <div className="w-[1px] h-12 bg-primary shadow-[0_0_8px_rgba(0,255,135,0.5)]" />
           </motion.div>
         </div>
 
@@ -125,8 +119,8 @@ export function Hero() {
               ))}
             </div>
             <ShimmerText className="font-syne py-1 text-5xl sm:text-6xl lg:text-[4.8rem] xl:text-[5.5rem] font-bold tracking-tighter leading-[1.05]">
-              Full Stack <span className="font-serif italic text-primary/90 font-normal">&amp;</span> <br className="hidden sm:block" />
-              Gen AI <span className="font-serif italic text-primary/90 font-normal">Engineer</span>.
+              Full Stack <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#00FF87] to-[#10F981]">&amp;</span> <br className="hidden sm:block" />
+              Gen AI <span className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-[#00FF87] to-[#10F981]">Engineer</span>.
             </ShimmerText>
           </div>
           
@@ -165,13 +159,13 @@ export function Hero() {
             className="flex flex-col sm:flex-row gap-4 pt-4 w-full sm:w-auto"
           >
             <MagneticButton>
-              <Link href="#work" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-sm bg-primary px-8 text-base font-syne font-semibold text-primary-foreground transition-all hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring gap-2 group">
+              <Link href="#work" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-sm bg-primary px-8 text-base font-syne font-semibold text-primary-foreground transition-all hover:bg-primary/90 hover:shadow-[0_0_25px_rgba(0,255,135,0.4)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring gap-2 group">
                 View Work
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </MagneticButton>
             <MagneticButton>
-              <Link href="#contact" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-sm border border-border bg-transparent px-8 text-base font-syne font-semibold transition-all hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <Link href="#contact" className="inline-flex h-14 w-full sm:w-auto items-center justify-center rounded-sm border border-border bg-transparent px-8 text-base font-syne font-semibold transition-all hover:bg-secondary hover:text-secondary-foreground hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
                 Contact Me
               </Link>
             </MagneticButton>

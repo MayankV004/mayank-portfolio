@@ -69,9 +69,9 @@ export function SectionProgress() {
         {String(activeIndex + 1).padStart(2, "0")}
       </span>
 
-      <div className="relative w-16 h-px bg-white/30 overflow-hidden">
+      <div className="relative w-16 h-px bg-white/20 overflow-hidden">
         <div
-          className="absolute inset-y-0 left-0 bg-white transition-[width] duration-300 ease-out"
+          className="absolute inset-y-0 left-0 bg-primary shadow-[0_0_8px_rgba(0,255,135,0.7)] transition-[width] duration-300 ease-out"
           style={{ width: `${progress}%` }}
         />
       </div>
