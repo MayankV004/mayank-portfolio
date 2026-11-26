@@ -9,6 +9,36 @@ import { useParallax } from "@/hooks/useParallax";
 const PROJECTS = [
   {
     id: "01",
+    title: "IncidentIQ",
+    subtitle: "Multi-Agent AI Incident Investigation & Remediation Platform",
+    description:
+      "Autonomous multi-agent incident response platform orchestrating parallel telemetry, log, runbook RAG, and episodic memory agents with citation-grounded root-cause analysis and human-in-the-loop remediation.",
+    details: [
+      "Multi-Agent LangGraph Orchestration & MCP Tooling: Built a deterministic supervisor fanning out across 4 parallel branches (Metrics, Logs, Runbook RAG, and Episodic Memory) backed by FastMCP servers, Okapi BM25 + Jaccard retrieval (Hit@3 100%, MRR 0.975), and SQLite persistence across 8 Alembic-managed tables.",
+      "Groundedness, Guardrails & Human Approval: Enforced regex input/output guards (20/20 red-team probes blocked), citation-validity verification (0.85 groundedness / 0.50 abstention thresholds), token-level cost accounting via LiteLLM, and HMAC capability-token approval gating dry-run remediation actions.",
+      "End-to-End Evaluation & Observability UI: Paired a fault-injectable 4-service FastAPI shop workload and Prometheus scraping with an in-process evaluation harness (100% accuracy, groundedness, abstention, and action safety across 24 runs on IncidentBench-mini), SSE streaming, and a Next.js 16 + BFF proxy dashboard.",
+    ],
+    tags: [
+      "FastAPI",
+      "LangGraph",
+      "Next.js 16",
+      "TypeScript",
+      "FastMCP",
+      "LiteLLM",
+      "SQLite",
+      "Alembic",
+      "BM25 RAG",
+      "Prometheus",
+      "Langfuse",
+      "Tailwind CSS v4",
+      "Docker",
+    ],
+    date: "Nov 2026",
+    link: "#",
+    github: "https://github.com/MayankV004/incidentiq",
+  },
+  {
+    id: "02",
     title: "BigO",
     subtitle: "Personal Placement-Prep Tracker & Core CS Knowledge Base",
     description:
@@ -35,7 +65,7 @@ const PROJECTS = [
     github: "https://github.com/MayankV004/OA-prep",
   },
   {
-    id: "02",
+    id: "03",
     title: "Distributed Rate Limiter",
     subtitle: "Production API Gateway & Distributed Rate Limiter in Go",
     description:
@@ -63,7 +93,7 @@ const PROJECTS = [
     github: "https://github.com/MayankV004/distribute-rate-limiter",
   },
   {
-    id: "03",
+    id: "04",
     title: "ClearNote",
     subtitle: "AI-Powered Clinical Workflow Automation Platform",
     description:
@@ -95,7 +125,7 @@ const PROJECTS = [
     github: "https://github.com/MayankV004/clearnote",
   },
   {
-    id: "04",
+    id: "05",
     title: "Origyn",
     subtitle: "Blockchain Document Verification",
     description:
@@ -119,7 +149,7 @@ const PROJECTS = [
     github: "https://github.com/MayankV004/blockchain-receipt-verification",
   },
   {
-    id: "05",
+    id: "06",
     title: "Pluto",
     subtitle: "AI-Powered Frontend Builder",
     description:
