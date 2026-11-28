@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Download } from "lucide-react";
 
 const RESUME_URL =
-  "https://drive.google.com/file/d/1nqeQXYqYe2t1p4U_lzEwOCLmgO7xNstw/view?usp=sharing";
+  "https://drive.google.com/file/d/1thF853jaJaXK6nsH65hanLiOKC2PqJF2/view?usp=sharing";
 
 export function ResumeButton() {
   const [isHovered, setIsHovered] = useState(false);
