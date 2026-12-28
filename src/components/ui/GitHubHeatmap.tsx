@@ -297,6 +297,15 @@ export function GitHubHeatmap() {
   const weeks = useMemo(() => buildWeeks(visibleDays), [visibleDays]);
   const stats = useMemo(() => computeStats(visibleDays), [visibleDays]);
 
+  const allTimeTotal = useMemo(() => {
+    if (!data) return 0;
+    const totalValues = Object.values(data.totals);
+    if (totalValues.length > 0) {
+      return totalValues.reduce((sum, n) => sum + (n ?? 0), 0);
+    }
+    return data.contributions.reduce((sum, d) => sum + d.count, 0);
+  }, [data]);
+
   const inspectedDay = pinnedDay ?? hoveredDay;
   const hasFilter =
     activeMonth !== null || activeWeekday !== null || activeLevel !== null;
@@ -415,13 +424,21 @@ export function GitHubHeatmap() {
           </div>
 
           {/* ── Telemetry Strip ── */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 border-y border-border/75 py-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6 border-y border-border/75 py-5">
             <div>
               <span className="font-serif italic text-3xl sm:text-4xl leading-none text-foreground">
                 {loading ? "—" : stats.total.toLocaleString("en-US")}
               </span>
               <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground mt-1.5">
-                Contributions
+                {selectedRange === "last" ? "Last 12m" : selectedRange}
+              </span>
+            </div>
+            <div>
+              <span className="font-serif italic text-3xl sm:text-4xl leading-none text-primary">
+                {loading ? "—" : allTimeTotal.toLocaleString("en-US")}
+              </span>
+              <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground mt-1.5">
+                All-Time
               </span>
             </div>
             <div>
@@ -441,7 +458,7 @@ export function GitHubHeatmap() {
               </span>
             </div>
             <div>
-              <span className="font-serif italic text-3xl sm:text-4xl leading-none text-primary">
+              <span className="font-serif italic text-3xl sm:text-4xl leading-none text-foreground">
                 {loading || !stats.bestDay ? "—" : stats.bestDay.count}
               </span>
               <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted-foreground mt-1.5">
