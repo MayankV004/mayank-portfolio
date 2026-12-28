@@ -12,7 +12,7 @@ const PROJECTS = [
     title: "IncidentIQ",
     subtitle: "Multi-Agent AI Incident Investigation & Remediation Platform",
     description:
-      "Autonomous multi-agent incident response platform orchestrating parallel telemetry, log, runbook RAG, and episodic memory agents with citation-grounded root-cause analysis and human-in-the-loop remediation.",
+      "Helps an on-call engineer work out what broke, using logs, metrics and runbooks. It suggests a fix but waits for human approval.",
     details: [
       "Multi-Agent LangGraph Orchestration & MCP Tooling: Built a deterministic supervisor fanning out across 4 parallel branches (Metrics, Logs, Runbook RAG, and Episodic Memory) backed by FastMCP servers, Okapi BM25 + Jaccard retrieval (Hit@3 100%, MRR 0.975), and SQLite persistence across 8 Alembic-managed tables.",
       "Groundedness, Guardrails & Human Approval: Enforced regex input/output guards (20/20 red-team probes blocked), citation-validity verification (0.85 groundedness / 0.50 abstention thresholds), token-level cost accounting via LiteLLM, and HMAC capability-token approval gating dry-run remediation actions.",
@@ -66,10 +66,10 @@ const PROJECTS = [
   },
   {
     id: "03",
-    title: "Distributed Rate Limiter",
+    title: "Throttle",
     subtitle: "Production API Gateway & Distributed Rate Limiter in Go",
     description:
-      "Engineered a production-grade stateless Go API Gateway enforcing configurable rate limits across multiple replicas using atomic Redis Lua scripts, zero-downtime hot reloads, and automated circuit breaking.",
+      "A rate limiter in Go that keeps limits consistent across 3 replicas. In local tests at 1,000 RPS, p99 latency was 1.15 ms.",
     details: [
       "Atomic Multi-Replica Rate Limiting: Built 4 swappable algorithms (Token Bucket, Sliding Window Log, Sliding Window Counter, Leaky Bucket) backed by Redis Lua scripts (EVALSHA) to guarantee atomic quota accuracy across N gateway replicas without check-and-act race conditions.",
       "Config-Driven Routing & Hot Reloads: Architected dynamic YAML route configuration and tier resolution with zero-downtime hot reloads via SIGHUP signals without dropping active HTTP traffic.",
@@ -97,7 +97,7 @@ const PROJECTS = [
     title: "ClearNote",
     subtitle: "AI-Powered Clinical Workflow Automation Platform",
     description:
-      "Built an AI clinical workflow platform to automate documentation for doctors — converting live consultations directly into structured, guideline-grounded prescriptions and eliminating manual note-taking.",
+      "Turns a recorded consultation into draft clinical notes and flags drug interactions for a doctor to review.",
     details: [
       "Engineered an end-to-end pipeline transcribing doctor-patient audio via Deepgram, generating SOAP notes through Gemini/Groq LLMs, running drug-interaction checks, and exporting formatted PDF prescriptions via WeasyPrint — with Redis caching LLM responses to cut repeat API costs.",
       "Built a RAG pipeline with LangChain and pgvector to chunk and embed medical guidelines into PostgreSQL, grounding LLM outputs against clinical standards rather than raw generation; stored audio/documents in S3-compatible object storage (AWS S3/MinIO).",

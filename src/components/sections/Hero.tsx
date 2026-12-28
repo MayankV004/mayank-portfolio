@@ -136,9 +136,9 @@ export function Hero() {
             transition={{ duration: 0.5, delay: 0.3, ease: "easeOut" }}
             className="max-w-[540px] text-muted-foreground text-lg md:text-xl/relaxed"
           >
-            CS Undergrad @ IIIT Kottayam engineering high-performance web
-            applications, fine-tuned Generative AI platforms, and automated
-            cloud infrastructure.
+            I&apos;m a CS student at IIIT Kottayam. I build web apps and
+            LLM-based tools, and I like getting them past the demo stage, with
+            tests, monitoring and real users.
           </motion.p>
 
           <motion.div

@@ -24,10 +24,10 @@ interface Experience {
 const EXPERIENCES: Experience[] = [
   {
     id: 1,
-    role: "Web Development Intern",
+    role: "Software Engineer Intern",
     company: "OT Security Huddle",
-    year: "Sept 2025 – Mar 2026",
-    location: "Bangalore, IN · Remote",
+    year: "Sep 2025 – Mar 2026",
+    location: "Bangalore, India (Remote)",
     links: [
       { label: "Recommendation Letter", url: "https://drive.google.com/file/d/1zKXYjboOPt5DMQlCGOVIVVsN47JaY_5Q/view?usp=sharing", icon: FileText },
       { label: "otsechuddle.com", url: "https://otsechuddle.com", icon: ExternalLink },
@@ -37,45 +37,41 @@ const EXPERIENCES: Experience[] = [
       {
         heading: "OT Career Compass",
         bullets: [
-          "Engineered an AI-powered career planning tool using Google Gemini API that evaluates user profiles against industry frameworks including IEC 62443 and NIST 800-82.",
-          "Delivers personalized OT security role recommendations (primary + alternate), step-by-step weekly learning roadmaps, certification guidance, and downloadable career plans.",
-          "Recorded 320+ submissions with a 97.5% plan generation conversion rate since launch.",
+          "Built a tool that turns 10 answers about your background into an OT security career roadmap, using Gemini.",
+          "It suggests a primary and an alternate role, with a weekly learning plan and certifications. 320+ submissions so far.",
         ],
       },
       {
         heading: "OT Cyber Dome",
         bullets: [
-          "Built an interactive 3D quiz platform using Three.js that simulates real-world defense of 6 IEC 62443 security layers against cyber threats to critical infrastructure.",
-          "Supports three difficulty tiers (Easy / Medium / Hard: 12–24 questions) based on ICS/SCADA and OT security scenarios.",
-          "Implemented Supabase role-based authentication with separate user and admin dashboards featuring real-time analytics.",
-          "Recorded 79 quiz attempts with a 92% pass rate across all difficulty levels.",
+          "Made a 3D quiz game in Three.js where you defend six IEC 62443 security layers.",
+          "Added three difficulty levels, logins with Supabase and an admin dashboard.",
         ],
       },
       {
-        heading: "otsec.academy — Production LMS",
+        heading: "otsec.academy",
         bullets: [
-          "Architected a full-scale Learning Management System from the ground up supporting course, module, and lesson creation with rich content management via Sanity CMS.",
-          "Engineered SHA-256 hashed certificate generation with cryptographic verification to ensure authenticity of issued credentials.",
-          "Integrated Razorpay payment gateway supporting both Indian and international transactions with end-to-end checkout, order management, and payment reconciliation.",
-          "Built role-based access control distinguishing admin, instructor, and student permissions across the platform.",
-          "Delivered engagement features including quizzes, flashcards, and a personalized user dashboard — scaled to 256 registered users, 29 course enrollments across 3 live courses.",
+          "Built the LMS from scratch: courses, lessons, quizzes, flashcards and progress tracking.",
+          "Added Razorpay payments, role-based access and verifiable certificates.",
+          "500+ registered users and 30+ enrollments across 4 courses.",
         ],
       },
     ],
   },
   {
     id: 2,
-    role: "Freelance Web Developer",
+    role: "Freelance Full-Stack Developer",
     company: "Eldroga Life Sciences",
-    year: "Jun 2025",
-    location: "Chennai, IN · Remote",
+    year: "May 2025 – Jun 2025",
+    location: "Chennai, India (Remote)",
     links: [
       { label: "Recommendation Letter", url: "https://drive.google.com/file/d/1Bx_WPF_8aZhp3kGQ9o8EWIcQEB7za-SE/view?usp=sharing", icon: FileText },
       { label: "View Project", url: "https://kidney-app.vercel.app", icon: ExternalLink },
     ],
     bullets: [
-      "Built a web app in under 10 days generating personalized CKD diet plans based on stage, age, and medical conditions, reducing doctors' manual effort by 70% through exportable charts.",
-      "Successfully tested with 10+ mock patient profiles and received feedback from medical students for accuracy.",
+      "Worked in a team of two on a diet planner for chronic kidney disease (CKD). I built it with React, TypeScript, Node.js and Express.",
+      "It generates and exports diet charts, cutting manual effort by 70%.",
+      "We tested it on 20+ patient profiles across 5 disease stages and 3 age groups.",
     ],
   },
 ];

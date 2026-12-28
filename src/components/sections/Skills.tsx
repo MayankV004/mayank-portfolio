@@ -233,8 +233,7 @@ export function Skills() {
           </h2>
           <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6" />
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl">
-            Core technologies and infrastructure tools I use to design, build,
-            and ship production systems.
+            The tools I actually use to build and run my projects.
           </p>
         </div>
 

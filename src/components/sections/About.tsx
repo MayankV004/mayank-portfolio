@@ -44,28 +44,21 @@ export function About() {
           <div className="lg:col-span-7 flex flex-col justify-between gap-8">
             <div className="space-y-6 text-lg md:text-xl leading-relaxed text-muted-foreground">
               <p className="font-medium text-foreground">
-                I&apos;m Mayank Verma — a B.Tech Computer Science student at
-                IIIT Kottayam (CGPA 8.88), and a full-stack engineer who builds
-                products that are fast, purposeful, and production-ready.
+                I&apos;m Mayank, a final-year Computer Science student at IIIT
+                Kottayam (CGPA 8.88), based in Kota.
               </p>
               <p>
-                During my internship at OT Security Huddle, I shipped three
-                production systems: OT Career Compass — a Gemini-powered role
-                assessment tool with 320+ submissions at a 97.5% plan
-                generation rate; OT Cyber Dome — a Three.js 3D security quiz
-                with 79 attempts at a 92% pass rate; and otsec.academy — a
-                full LMS with Razorpay payments, SHA-256 certificates, and 256
-                live users across 29 enrollments.
+                At OT Security Huddle, I was the only developer on their web
+                products. I moved the company site to Next.js and built a career
+                roadmap tool, a 3D security quiz and the LMS behind
+                otsec.academy. Real people signing up and paying taught me to
+                care about the unglamorous parts, like access control and
+                payment verification.
               </p>
               <p>
-                Beyond the internship, I&apos;ve built Origyn — a blockchain
-                document verification platform with a 6-service Dockerized
-                architecture — and Pluto, an AI frontend builder generating
-                React components inside isolated E2B sandboxes, now serving
-                50+ active users. My stack spans Next.js, TypeScript, Node.js,
-                PostgreSQL, Docker, FastAPI, and beyond. Whether it&apos;s a
-                polished UI, a resilient backend, or a CI/CD pipeline — I see
-                it through from first commit to deployment.
+                Lately I&apos;ve been working on AI and backend projects: an
+                on-call triage copilot, a distributed rate limiter and a
+                clinical notes platform.
               </p>
             </div>
           </div>
