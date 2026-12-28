@@ -349,22 +349,13 @@ export function GitHubHeatmap() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className="mt-16 md:mt-20"
+      className="mt-20 md:mt-28 pt-12 md:pt-16 border-t border-border"
     >
-      <div className="relative rounded-2xl bg-card text-card-foreground border border-border shadow-[0_24px_60px_-28px_rgba(0,0,0,0.3)] dark:shadow-[0_28px_70px_-28px_rgba(0,0,0,0.85)] overflow-hidden">
-        {/* Razor-thin top accent hairline */}
-        <div
-          aria-hidden="true"
-          className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-primary/75 to-transparent"
-        />
-
-        <div className="p-6 sm:p-8 lg:p-10 space-y-8">
+      <div className="space-y-8">
           {/* ── Header + Year Tabs ── */}
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-5">
-            <div className="flex items-start gap-4">
-              <div className="h-11 w-11 rounded-xl bg-secondary/70 border border-border/80 flex items-center justify-center shrink-0 mt-0.5">
-                <FaGithub className="w-5 h-5 text-foreground" />
-              </div>
+            <div className="flex items-start gap-3.5">
+              <FaGithub className="w-6 h-6 text-foreground shrink-0 mt-6" aria-hidden="true" />
               <div>
                 <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-primary/80">
                   {"// Shipping Consistency"}
@@ -744,7 +735,6 @@ export function GitHubHeatmap() {
               <span>More</span>
             </div>
           </div>
-        </div>
       </div>
     </motion.div>
   );
