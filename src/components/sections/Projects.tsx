@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ChevronDown, ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import { useParallax } from "@/hooks/useParallax";
+import { GitHubHeatmap } from "@/components/ui/GitHubHeatmap";
 
 type Category = "All" | "AI" | "Systems" | "Full Stack";
 
@@ -654,6 +655,9 @@ export function Projects() {
             );
           })}
         </div>
+
+        {/* ── GitHub Commit Heatmap ── */}
+        <GitHubHeatmap />
       </div>
     </section>
   );
