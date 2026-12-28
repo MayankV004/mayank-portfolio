@@ -21,7 +21,7 @@ export function ResumeButton() {
       whileTap={{ scale: 0.95 }}
     >
       {/* ── Spinning Cyber Lime Gradient Accent Border ── */}
-      <span className="absolute inset-[-1000%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#00FF87_0%,#ffffff_35%,#059669_70%,#00FF87_100%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
+      <span className="absolute inset-[-200%] animate-[spin_3s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#00FF87_0%,#ffffff_35%,#059669_70%,#00FF87_100%)] opacity-80 transition-opacity duration-500 group-hover:opacity-100" />
 
       {/* ── Inner Background and Content ── */}
       <span className="relative flex h-full w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 text-sm font-syne font-bold text-primary-foreground transition-all duration-300 group-hover:bg-primary/90">

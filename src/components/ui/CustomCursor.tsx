@@ -3,6 +3,9 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap";
 
+const INTERACTIVE_SELECTOR =
+  'a, button, input, textarea, select, [role="button"], [data-interactive]';
+
 export function CustomCursor() {
   const cursorRef = useRef<HTMLDivElement>(null);
   const followerRef = useRef<HTMLDivElement>(null);
@@ -10,17 +13,42 @@ export function CustomCursor() {
   useEffect(() => {
     const cursor = cursorRef.current;
     const follower = followerRef.current;
-    
     if (!cursor || !follower) return;
 
-    // Use GSAP quickTo for highly performant tracking
+    const finePointerQuery = window.matchMedia("(pointer: fine)");
+    const reducedMotionQuery = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!finePointerQuery.matches || reducedMotionQuery.matches) {
+      cursor.style.display = "none";
+      follower.style.display = "none";
+      return;
+    }
+
+    cursor.style.display = "block";
+    follower.style.display = "block";
+    gsap.set([cursor, follower], { opacity: 0 });
+
     const cursorX = gsap.quickTo(cursor, "x", { duration: 0.1, ease: "power3" });
     const cursorY = gsap.quickTo(cursor, "y", { duration: 0.1, ease: "power3" });
-    
-    const followerX = gsap.quickTo(follower, "x", { duration: 0.6, ease: "power3" });
-    const followerY = gsap.quickTo(follower, "y", { duration: 0.6, ease: "power3" });
+    const followerX = gsap.quickTo(follower, "x", {
+      duration: 0.5,
+      ease: "power3",
+    });
+    const followerY = gsap.quickTo(follower, "y", {
+      duration: 0.5,
+      ease: "power3",
+    });
+
+    let visible = false;
+    let isInteractive = false;
 
     const onMouseMove = (e: MouseEvent) => {
+      if (!visible) {
+        visible = true;
+        gsap.to([cursor, follower], { opacity: 1, duration: 0.2 });
+      }
       cursorX(e.clientX);
       cursorY(e.clientY);
       followerX(e.clientX);
@@ -28,58 +56,53 @@ export function CustomCursor() {
     };
 
     const handleMouseLeave = () => {
-      gsap.to([cursor, follower], { opacity: 0, duration: 0.3 });
+      visible = false;
+      gsap.to([cursor, follower], { opacity: 0, duration: 0.25 });
     };
 
-    const handleMouseEnter = () => {
-      gsap.to([cursor, follower], { opacity: 1, duration: 0.3 });
+    const handlePointerOver = (e: PointerEvent) => {
+      const target = e.target as Element | null;
+      const matches = Boolean(target?.closest(INTERACTIVE_SELECTOR));
+      if (matches && !isInteractive) {
+        isInteractive = true;
+        gsap.to(cursor, { scale: 1.5, duration: 0.2 });
+        gsap.to(follower, { scale: 0.5, opacity: 0, duration: 0.2 });
+      } else if (!matches && isInteractive) {
+        isInteractive = false;
+        gsap.to(cursor, { scale: 1, duration: 0.2 });
+        gsap.to(follower, {
+          scale: 1,
+          opacity: visible ? 1 : 0,
+          duration: 0.2,
+        });
+      }
     };
 
-    // Track active interactive elements to adapt cursor
-    const interactiveElements = document.querySelectorAll("a, button, input, textarea, [data-interactive]");
-    
-    const growCursor = () => {
-      gsap.to(cursor, { scale: 1.5, duration: 0.2 });
-      gsap.to(follower, { scale: 0.5, opacity: 0, duration: 0.2 });
-    };
-    
-    const shrinkCursor = () => {
-      gsap.to(cursor, { scale: 1, duration: 0.2 });
-      gsap.to(follower, { scale: 1, opacity: 1, duration: 0.2 });
-    };
-
-    interactiveElements.forEach((el) => {
-      el.addEventListener("mouseenter", growCursor);
-      el.addEventListener("mouseleave", shrinkCursor);
-    });
-
-    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mousemove", onMouseMove, { passive: true });
     document.addEventListener("mouseleave", handleMouseLeave);
-    document.addEventListener("mouseenter", handleMouseEnter);
+    document.addEventListener("pointerover", handlePointerOver, {
+      passive: true,
+    });
 
     return () => {
       window.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("mouseleave", handleMouseLeave);
-      document.removeEventListener("mouseenter", handleMouseEnter);
-      
-      interactiveElements.forEach((el) => {
-        el.removeEventListener("mouseenter", growCursor);
-        el.removeEventListener("mouseleave", shrinkCursor);
-      });
+      document.removeEventListener("pointerover", handlePointerOver);
     };
   }, []);
 
-  // Hide cursor on touch devices natively using CSS
   return (
     <>
-      <div 
-        ref={cursorRef} 
-        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference hidden md:block" 
+      <div
+        ref={cursorRef}
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[10000] mix-blend-difference hidden"
         style={{ transform: "translate(-50%, -50%)" }}
       />
-      <div 
-        ref={followerRef} 
-        className="fixed top-0 left-0 w-8 h-8 border border-primary/60 shadow-[0_0_12px_rgba(0,255,135,0.3)] rounded-full pointer-events-none z-[9998] hidden md:block" 
+      <div
+        ref={followerRef}
+        aria-hidden="true"
+        className="fixed top-0 left-0 w-8 h-8 border border-primary/60 shadow-[0_0_12px_rgba(0,255,135,0.3)] rounded-full pointer-events-none z-[9999] hidden"
         style={{ transform: "translate(-50%, -50%)" }}
       />
     </>

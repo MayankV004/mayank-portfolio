@@ -2,77 +2,114 @@
 
 import { useRef } from "react";
 import { motion } from "framer-motion";
-import { GraduationCap } from "lucide-react";
-import { useMultiParallax } from "@/hooks/useParallax";
+import { useParallax } from "@/hooks/useParallax";
 
 export function Education() {
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
 
-  useMultiParallax(
-    [
-      { ref: headingRef as React.RefObject<HTMLElement>, yPercent: -15 },
-      { ref: contentRef as React.RefObject<HTMLElement>, yPercent: -6 },
-    ],
-    sectionRef as React.RefObject<HTMLElement>,
-    { start: "top bottom", end: "bottom top", scrub: 1 }
+  useParallax(
+    headingRef as React.RefObject<HTMLElement>,
+    { yPercent: -10, scrub: 1, start: "top bottom", end: "bottom top" },
+    sectionRef as React.RefObject<HTMLElement>
   );
 
   return (
-    <section ref={sectionRef} id="education" className="bg-background relative overflow-hidden">
-      <div className="container px-4 md:px-12 mx-auto max-w-8xl relative z-10">
-        
+    <section
+      ref={sectionRef}
+      id="education"
+      className="py-24 md:py-32 bg-background relative overflow-x-clip"
+    >
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10">
         {/* Section Header */}
-        <div className="flex items-center gap-4 mb-20 text-muted-foreground/50">
-          <GraduationCap className="w-8 h-8" />
-          <h2 ref={headingRef} className="font-mono text-sm uppercase tracking-[0.3em]">Education</h2>
-          <div className="h-[1px] flex-1 bg-border/40"></div>
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 md:mb-16 gap-6">
+          <div className="space-y-3 max-w-2xl">
+            <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary/80">
+              {"// Education"}
+            </p>
+            <h2
+              ref={headingRef}
+              className="font-syne text-4xl md:text-6xl font-bold tracking-tight uppercase text-foreground"
+            >
+              Education
+            </h2>
+          </div>
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-muted-foreground hidden md:block">
+            Class of 2027
+          </p>
         </div>
 
+        {/* Cardless Editorial Spread */}
         <motion.div
-          ref={contentRef}
-          initial={{ opacity: 0, y: 50 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start"
+          viewport={{ once: true, amount: "some" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="border-y border-border"
         >
-          {/* Main Typography Area */}
-          <div className="flex-1 space-y-8">
-            <h3 className="font-syne text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.05] tracking-tight">
-              Indian Institute of Information Technology, Kottayam
-            </h3>
-            
-            <div className="h-[1px] w-full max-w-sm bg-primary/40 shadow-[0_0_8px_rgba(0,255,135,0.3)]"></div>
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            {/* Left: Institution & Degree */}
+            <div className="lg:col-span-8 py-12 md:py-16 lg:pr-14 flex flex-col justify-between gap-10">
+              <div className="space-y-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
+                  Undergraduate Degree &middot; Final Year
+                </p>
+                <h3 className="font-sans text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
+                  Indian Institute of Information Technology, Kottayam
+                </h3>
+                <p className="font-serif italic text-2xl sm:text-3xl leading-snug text-primary pt-1">
+                  B.Tech in Computer Science and Engineering
+                </p>
+              </div>
 
-            <div className="space-y-6">
-              <h4 className="font-serif italic text-3xl md:text-4xl text-primary">
-                B.Tech in Computer Science and Engineering
-              </h4>
-              <p className="max-w-2xl text-muted-foreground text-lg md:text-xl leading-relaxed">
-                Foundational studies focusing on Data Structures, Algorithms, Software Engineering, and advanced AI methodologies. Actively involved in the developer community and open-source initiatives.
-              </p>
+              <div className="space-y-5 pt-2">
+                <p className="max-w-2xl text-muted-foreground text-base md:text-lg leading-relaxed">
+                  Foundational studies focusing on Data Structures, Algorithms,
+                  Software Engineering, and advanced AI methodologies. Actively
+                  involved in the developer community and open-source
+                  initiatives.
+                </p>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted-foreground/80">
+                  Data Structures &middot; Algorithms &middot; Software
+                  Engineering &middot; Artificial Intelligence
+                </p>
+              </div>
             </div>
-          </div>
 
-          {/* Metadata Sidebar */}
-          <div className="lg:w-[300px] flex-shrink-0 flex flex-col gap-8 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-border/40 lg:pl-12">
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">Duration</p>
-              <p className="font-syne font-medium text-xl text-foreground">Aug 2023 – Apr 2027</p>
-            </div>
-            
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">Location</p>
-              <p className="font-syne font-medium text-xl text-foreground">Kerala, India</p>
-            </div>
-            
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">Academic Performance</p>
-              <div className="inline-flex items-center gap-3 px-4 py-3 bg-primary/10 border border-primary/20 rounded-sm shadow-[0_0_15px_rgba(0,255,135,0.15)]">
-                <span className="font-syne font-bold text-3xl text-primary leading-none">8.92</span>
-                <span className="font-mono text-sm text-primary/80">/10.0 CGPA</span>
+            {/* Right: Open Metadata Ledger */}
+            <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-border py-10 md:py-12 lg:py-16 lg:pl-12 flex flex-col justify-between gap-10">
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground mb-3">
+                  Cumulative GPA
+                </p>
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-serif italic text-6xl sm:text-7xl leading-none text-foreground">
+                    8.88
+                  </span>
+                  <span className="font-mono text-xs text-muted-foreground">
+                    / 10.0
+                  </span>
+                </div>
+              </div>
+
+              <div className="border-t border-border/75 pt-6 space-y-6">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">
+                    Duration
+                  </p>
+                  <p className="font-sans text-lg font-medium text-foreground">
+                    Aug 2023 – Apr 2027
+                  </p>
+                </div>
+
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground mb-1">
+                    Location
+                  </p>
+                  <p className="font-sans text-lg font-medium text-foreground">
+                    Kerala, India
+                  </p>
+                </div>
               </div>
             </div>
           </div>

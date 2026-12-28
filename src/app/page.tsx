@@ -12,7 +12,7 @@ import { SectionProgress } from "@/components/ui/SectionProgress";
 
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col overflow-x-hidden relative">
+    <main className="flex min-h-screen flex-col overflow-x-clip relative">
       <CustomCursor />
       <SectionProgress />
 
