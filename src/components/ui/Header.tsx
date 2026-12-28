@@ -36,7 +36,7 @@ export function Header() {
           : "bg-transparent border-transparent py-5"
       }`}
     >
-      <div className="container mx-auto px-4 md:px-6 flex items-center justify-between gap-4">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10 flex items-center justify-between gap-4">
         <Link
           href="#home"
           className="text-xl md:text-2xl font-syne font-bold tracking-tight whitespace-nowrap"

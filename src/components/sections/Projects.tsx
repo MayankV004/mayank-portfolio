@@ -302,7 +302,7 @@ function ProjectPopup({
               </span>
               <h2
                 id={titleId}
-                className="font-syne text-2xl md:text-[1.75rem] font-black text-foreground leading-tight"
+                className="font-syne text-2xl md:text-[1.75rem] font-black text-foreground leading-[1.18] pb-0.5"
               >
                 {project.title}
               </h2>
@@ -417,7 +417,7 @@ export function Projects() {
         className="py-24 md:py-32 bg-background min-h-screen"
         ref={containerRef}
       >
-        <div className="container px-4 md:px-6 mx-auto">
+        <div className="w-full max-w-8xl mx-auto px-4 md:px-10">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">
             <div className="space-y-4 max-w-2xl">
               <h2
@@ -459,8 +459,8 @@ export function Projects() {
                     <span className="font-mono text-muted-foreground/40 text-xl md:text-5xl font-light transition-colors group-hover:text-primary">
                       {project.id}
                     </span>
-                    <div className="space-y-2 min-w-0">
-                      <h3 className="font-syne text-3xl md:text-5xl font-bold transition-colors">
+                    <div className="space-y-3 min-w-0">
+                      <h3 className="font-syne text-3xl md:text-5xl font-bold leading-[1.18] pb-1 transition-colors">
                         {project.title}
                       </h3>
                       <p className="text-muted-foreground text-base md:text-lg italic">

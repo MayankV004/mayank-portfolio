@@ -92,7 +92,7 @@ export function Experience() {
 
   return (
     <section id="experience" className="py-24 md:py-32 bg-background" ref={containerRef}>
-      <div className="container px-4 md:px-6 mx-auto">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10">
 
         {/* ── Section header ── */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 gap-6">

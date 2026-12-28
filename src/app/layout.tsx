@@ -129,11 +129,6 @@ export default function RootLayout({
     >
       <head>
         <meta name="color-scheme" content="dark" />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark"){document.documentElement.classList.toggle("dark",t==="dark");var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute("content",t);}}catch(e){}})();`,
-          }}
-        />
       </head>
       <body className="min-h-full flex flex-col font-sans" suppressHydrationWarning>
         <script

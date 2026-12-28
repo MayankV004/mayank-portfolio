@@ -100,7 +100,7 @@ export function Certifications() {
 
   return (
     <section ref={sectionRef} id="certifications" className="py-24 md:py-32 bg-secondary/10 overflow-hidden">
-      <div className="container px-4 md:px-12 mx-auto max-w-7xl">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10">
         <div ref={headingRef} className="flex flex-col mb-16 md:mb-24 text-center items-center">
           <h2 className="font-syne text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-4 text-foreground">Achievements & Certifications</h2>
           <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6"></div>

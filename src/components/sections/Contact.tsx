@@ -120,7 +120,7 @@ export function Contact() {
       id="contact"
       className="py-24 md:py-32 bg-background relative overflow-hidden"
     >
-      <div className="container px-4 md:px-6 mx-auto max-w-6xl relative z-10">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10 relative z-10">
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-16 md:mb-24 gap-6">
           <div ref={headingRef} className="max-w-2xl">

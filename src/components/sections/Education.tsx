@@ -21,7 +21,7 @@ export function Education() {
 
   return (
     <section ref={sectionRef} id="education" className="py-24 md:py-32 bg-background relative overflow-hidden">
-      <div className="container px-4 md:px-12 mx-auto relative z-10">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10 relative z-10">
         
         {/* Section Header */}
         <div className="flex items-center gap-4 mb-20 text-muted-foreground/50">

@@ -7,6 +7,7 @@ import {
   SiPython,
   SiJavascript,
   SiCplusplus,
+  SiGo,
   SiNextdotjs,
   SiReact,
   SiTailwindcss,
@@ -17,6 +18,7 @@ import {
   SiNodedotjs,
   SiExpress,
   SiFastapi,
+  SiApachekafka,
   SiSocketdotio,
   SiMysql,
   SiMongodb,
@@ -35,7 +37,10 @@ import {
   SiGooglecloud,
   SiCloudflare,
   SiTerraform,
+  SiPrometheus,
+  SiGrafana,
   SiLangchain,
+  SiLanggraph,
   SiNumpy,
   SiPandas,
   SiScikitlearn,
@@ -50,8 +55,10 @@ import {
   FaCss3Alt,
   FaBrain,
   FaChartLine,
+  FaClipboardCheck,
+  FaTerminal,
 } from "react-icons/fa";
-import { TbApi } from "react-icons/tb";
+import { TbApi, TbRoute } from "react-icons/tb";
 import { useMultiParallax } from "@/hooks/useParallax";
 
 interface Skill {
@@ -76,6 +83,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Python", logo: SiPython, color: "#3776AB" },
       { name: "JavaScript", logo: SiJavascript, color: "#F7DF1E" },
       { name: "C++", logo: SiCplusplus, color: "#00599C" },
+      { name: "Go", logo: SiGo, color: "#00ADD8" },
       { name: "SQL", logo: FaDatabase, color: "#4479A1" },
       { name: "HTML5", logo: FaHtml5, color: "#E34F26" },
       { name: "CSS3", logo: FaCss3Alt, color: "#1572B6" },
@@ -101,6 +109,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Node.js", logo: SiNodedotjs, color: "#339933" },
       { name: "Express.js", logo: SiExpress },
       { name: "FastAPI", logo: SiFastapi, color: "#009688" },
+      { name: "Kafka", logo: SiApachekafka },
       { name: "REST APIs", logo: TbApi, color: "#FF6B6B" },
       { name: "Clerk Auth", logo: SiClerk },
       { name: "Socket.io", logo: SiSocketdotio },
@@ -130,6 +139,8 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "Docker", logo: SiDocker, color: "#2496ED" },
       { name: "Kubernetes", logo: SiKubernetes, color: "#326CE5" },
       { name: "Terraform", logo: SiTerraform, color: "#844FBA" },
+      { name: "Prometheus", logo: SiPrometheus, color: "#E6522C" },
+      { name: "Grafana", logo: SiGrafana, color: "#F46800" },
       { name: "Nginx", logo: SiNginx, color: "#009639" },
       { name: "Git", logo: SiGit, color: "#F05032" },
       { name: "GitHub", logo: SiGithub },
@@ -147,6 +158,10 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       { name: "scikit-learn", logo: SiScikitlearn, color: "#F7931E" },
       { name: "Matplotlib", logo: FaChartLine, color: "#5E9EA0" },
       { name: "LangChain", logo: SiLangchain },
+      { name: "LangGraph", logo: SiLanggraph, color: "#4B9EFF" },
+      { name: "LLM Gateway", logo: TbRoute, color: "#10B981" },
+      { name: "LLM Evaluation", logo: FaClipboardCheck, color: "#F59E0B" },
+      { name: "Prompt Engineering", logo: FaTerminal, color: "#A78BFA" },
       { name: "RAG", logo: FaBrain, color: "#9D4BFF" },
     ],
   },
@@ -208,7 +223,7 @@ export function Skills() {
       id="skills"
       className="py-24 md:py-32 bg-secondary/20 min-h-screen flex items-center relative overflow-hidden"
     >
-      <div className="container px-4 md:px-12 mx-auto relative z-10">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10 relative z-10">
         <div className="flex flex-col mb-16 md:mb-24">
           <h2
             ref={headingRef}

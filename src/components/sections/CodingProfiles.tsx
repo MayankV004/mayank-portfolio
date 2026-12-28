@@ -219,7 +219,7 @@ export function CodingProfiles() {
       id="coding-profiles"
       className="py-16 md:py-24 pb-12 md:pb-16 bg-background relative overflow-hidden"
     >
-      <div className="container px-4 md:px-12 mx-auto max-w-7xl">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10">
         {/* Section Header */}
         <div
           ref={headingRef}

@@ -64,7 +64,7 @@ export function Hero() {
         }}
       />
 
-      <div className="container relative z-10 px-4 md:px-6 mx-auto flex flex-col lg:flex-row justify-between items-center h-full gap-12 lg:gap-8 py-10 lg:py-0">
+      <div className="w-full max-w-8xl mx-auto relative z-10 px-4 md:px-10 flex flex-col lg:flex-row justify-between items-center h-full gap-12 lg:gap-8 py-10 lg:py-0">
         {/* left: Hanging Animated ID Card */}
         <div
           ref={portraitRef}

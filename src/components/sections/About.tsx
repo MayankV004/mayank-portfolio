@@ -24,7 +24,7 @@ export function About() {
       ref={sectionRef}
       className="py-16 md:py-24 bg-secondary/15 text-foreground overflow-hidden relative"
     >
-      <div className="container px-4 md:px-6 mx-auto">
+      <div className="w-full max-w-8xl mx-auto px-4 md:px-10">
         {/* ── Full-width headline ── */}
         <div className="border-b border-border pb-10 mb-12">
           <p className="text-xs font-mono uppercase tracking-widest text-primary/80 mb-4">

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useLayoutEffect, useRef, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
@@ -49,12 +50,23 @@ export function ThemeToggle() {
     getThemeSnapshot,
     getServerSnapshot
   );
+  const activeTransitionRef = useRef<ViewTransition | null>(null);
 
-  useEffect(() => {
-    applyTheme(getThemeSnapshot());
+  useLayoutEffect(() => {
+    let stored: string | null = null;
+    try {
+      stored = localStorage.getItem(STORAGE_KEY);
+    } catch {
+      // Ignore storage errors (e.g. blocked site data)
+    }
+    const next: Theme =
+      stored === "light" || stored === "dark" ? stored : getThemeSnapshot();
+    applyTheme(next);
+    window.dispatchEvent(new Event(THEME_EVENT));
   }, []);
 
   const toggleTheme = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const root = document.documentElement;
     const next: Theme = theme === "dark" ? "light" : "dark";
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -75,18 +87,28 @@ export function ThemeToggle() {
       return;
     }
 
+    // Cancel any in-flight ripple cleanly so rapid clicks never stutter
+    activeTransitionRef.current?.skipTransition();
+
     const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX || rect.left + rect.width / 2;
-    const y = e.clientY || rect.top + rect.height / 2;
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
     const endRadius = Math.hypot(
       Math.max(x, window.innerWidth - x),
       Math.max(y, window.innerHeight - y)
     );
 
-    const transition = document.startViewTransition(commitTheme);
+    // Pause CSS transitions so the new snapshot captures final colors immediately
+    root.classList.add("theme-transitioning");
+
+    const transition = document.startViewTransition(() => {
+      flushSync(commitTheme);
+    });
+    activeTransitionRef.current = transition;
+
     transition.ready
       .then(() => {
-        document.documentElement.animate(
+        root.animate(
           {
             clipPath: [
               `circle(0px at ${x}px ${y}px)`,
@@ -94,8 +116,9 @@ export function ThemeToggle() {
             ],
           },
           {
-            duration: 550,
-            easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+            duration: 680,
+            easing: "cubic-bezier(0.4, 0, 0.2, 1)",
+            fill: "forwards",
             pseudoElement: "::view-transition-new(root)",
           }
         );
@@ -103,6 +126,13 @@ export function ThemeToggle() {
       .catch(() => {
         // Transition aborted or skipped safely
       });
+
+    transition.finished.finally(() => {
+      if (activeTransitionRef.current === transition) {
+        activeTransitionRef.current = null;
+      }
+      root.classList.remove("theme-transitioning");
+    });
   };
 
   return (
