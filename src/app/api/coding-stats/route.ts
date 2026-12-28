@@ -1,42 +1,81 @@
 import { NextResponse } from "next/server";
+import {
+  CodingStatsData,
+  DEFAULT_CODING_STATS,
+} from "@/lib/coding-stats";
 
 export const revalidate = 3600; // Cache for 1 hour
 
+interface DifficultyCount {
+  difficulty: string;
+  count: number;
+}
+
+interface LeetCodeGraphQLResponse {
+  data?: {
+    allQuestionsCount?: DifficultyCount[];
+    matchedUser?: {
+      username?: string;
+      submitStats?: {
+        acSubmissionNum?: DifficultyCount[];
+      };
+      profile?: {
+        ranking?: number;
+      };
+    };
+    userContestRanking?: {
+      rating?: number;
+      globalRanking?: number;
+      topPercentage?: number;
+    };
+  };
+}
+
+interface CodeforcesUser {
+  rating?: number;
+  maxRating?: number;
+  rank?: string;
+  maxRank?: string;
+}
+
+interface CodeforcesUserInfoResponse {
+  status: string;
+  result?: CodeforcesUser[];
+}
+
+interface CodeforcesSubmission {
+  verdict?: string;
+  problem?: {
+    contestId?: number;
+    index?: string;
+  };
+}
+
+interface CodeforcesStatusResponse {
+  status: string;
+  result?: CodeforcesSubmission[];
+}
+
+interface CodeforcesRatingResponse {
+  status: string;
+  result?: unknown[];
+}
+
 export async function GET() {
-  const stats = {
-    leetcode: {
-      totalSolved: 468,
-      easySolved: 140,
-      easyTotal: 820,
-      mediumSolved: 272,
-      mediumTotal: 1730,
-      hardSolved: 56,
-      hardTotal: 740,
-      contestRating: 1633,
-      globalRank: 231640,
-      topPercentage: 20,
-      badge: "Rating 1633 · Top 20%",
-    },
-    codeforces: {
-      rating: 942,
-      maxRating: 992,
-      rank: "newbie",
-      maxRank: "newbie",
-      solved: 12,
-      contests: 15,
-      badge: "Newbie · Max 992",
-    },
-    geeksforgeeks: {
-      score: 90,
-      solved: 22,
-      instituteRank: 246,
-      badge: "Institute Rank #246",
+  const stats: CodingStatsData = {
+    leetcode: { ...DEFAULT_CODING_STATS.leetcode },
+    codeforces: { ...DEFAULT_CODING_STATS.codeforces },
+    geeksforgeeks: { ...DEFAULT_CODING_STATS.geeksforgeeks },
+    sources: {
+      leetcode: "fallback",
+      codeforces: "fallback",
+      geeksforgeeks: "static",
     },
     updatedAt: new Date().toISOString(),
   };
 
   try {
-    // 1. Fetch LeetCode Real Stats via GraphQL
+    // 1. Fetch LeetCode stats via GraphQL
     const lcRes = await fetch("https://leetcode.com/graphql", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -68,21 +107,22 @@ export async function GET() {
         `,
         variables: { username: "Mayank004" },
       }),
+      signal: AbortSignal.timeout(5000),
       next: { revalidate: 3600 },
     });
 
     if (lcRes.ok) {
-      const lcData = await lcRes.json();
+      const lcData: LeetCodeGraphQLResponse = await lcRes.json();
       const matchedUser = lcData?.data?.matchedUser;
       const allQ = lcData?.data?.allQuestionsCount;
       const contest = lcData?.data?.userContestRanking;
 
       if (matchedUser) {
-        const subs = matchedUser.submitStats?.acSubmissionNum || [];
-        const allItem = subs.find((x: any) => x.difficulty === "All");
-        const easyItem = subs.find((x: any) => x.difficulty === "Easy");
-        const medItem = subs.find((x: any) => x.difficulty === "Medium");
-        const hardItem = subs.find((x: any) => x.difficulty === "Hard");
+        const subs = matchedUser.submitStats?.acSubmissionNum ?? [];
+        const allItem = subs.find((x) => x.difficulty === "All");
+        const easyItem = subs.find((x) => x.difficulty === "Easy");
+        const medItem = subs.find((x) => x.difficulty === "Medium");
+        const hardItem = subs.find((x) => x.difficulty === "Hard");
 
         if (allItem) stats.leetcode.totalSolved = allItem.count;
         if (easyItem) stats.leetcode.easySolved = easyItem.count;
@@ -90,25 +130,27 @@ export async function GET() {
         if (hardItem) stats.leetcode.hardSolved = hardItem.count;
 
         if (allQ) {
-          const eT = allQ.find((x: any) => x.difficulty === "Easy");
-          const mT = allQ.find((x: any) => x.difficulty === "Medium");
-          const hT = allQ.find((x: any) => x.difficulty === "Hard");
+          const eT = allQ.find((x) => x.difficulty === "Easy");
+          const mT = allQ.find((x) => x.difficulty === "Medium");
+          const hT = allQ.find((x) => x.difficulty === "Hard");
           if (eT) stats.leetcode.easyTotal = eT.count;
           if (mT) stats.leetcode.mediumTotal = mT.count;
           if (hT) stats.leetcode.hardTotal = hT.count;
         }
 
-        if (contest?.rating) {
+        if (contest?.rating !== undefined) {
           stats.leetcode.contestRating = Math.round(contest.rating);
           stats.leetcode.badge = `Rating ${Math.round(contest.rating)}`;
         }
-        if (contest?.topPercentage) {
+        if (contest?.topPercentage !== undefined) {
           stats.leetcode.topPercentage = Math.round(contest.topPercentage);
           stats.leetcode.badge += ` · Top ${Math.round(contest.topPercentage)}%`;
         }
-        if (matchedUser.profile?.ranking) {
+        if (matchedUser.profile?.ranking !== undefined) {
           stats.leetcode.globalRank = matchedUser.profile.ranking;
         }
+
+        stats.sources.leetcode = "live";
       }
     }
   } catch (e) {
@@ -116,36 +158,63 @@ export async function GET() {
   }
 
   try {
-    // 2. Fetch Codeforces Real Stats via REST API
-    const cfUserRes = await fetch("https://codeforces.com/api/user.info?handles=Mayank004", {
-      next: { revalidate: 3600 },
-    });
+    // 2. Fetch Codeforces stats via REST API
+    const [cfUserRes, cfStatusRes, cfRatingRes] = await Promise.all([
+      fetch("https://codeforces.com/api/user.info?handles=Mayank004", {
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 3600 },
+      }),
+      fetch("https://codeforces.com/api/user.status?handle=Mayank004", {
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 3600 },
+      }),
+      fetch("https://codeforces.com/api/user.rating?handle=Mayank004", {
+        signal: AbortSignal.timeout(5000),
+        next: { revalidate: 3600 },
+      }),
+    ]);
 
     if (cfUserRes.ok) {
-      const cfData = await cfUserRes.json();
-      if (cfData.status === "OK" && cfData.result?.[0]) {
-        const user = cfData.result[0];
-        stats.codeforces.rating = user.rating || 942;
-        stats.codeforces.maxRating = user.maxRating || 992;
-        stats.codeforces.rank = user.rank || "newbie";
-        stats.codeforces.maxRank = user.maxRank || "newbie";
-        const rankCap = user.rank ? user.rank.charAt(0).toUpperCase() + user.rank.slice(1) : "Newbie";
-        stats.codeforces.badge = `${rankCap} · Rating ${user.rating || 942} (Max ${user.maxRating || 992})`;
+      const cfData: CodeforcesUserInfoResponse = await cfUserRes.json();
+      const user = cfData.status === "OK" ? cfData.result?.[0] : undefined;
+      if (user) {
+        stats.codeforces.rating = user.rating ?? DEFAULT_CODING_STATS.codeforces.rating;
+        stats.codeforces.maxRating =
+          user.maxRating ?? DEFAULT_CODING_STATS.codeforces.maxRating;
+        stats.codeforces.rank = user.rank ?? DEFAULT_CODING_STATS.codeforces.rank;
+        stats.codeforces.maxRank =
+          user.maxRank ?? DEFAULT_CODING_STATS.codeforces.maxRank;
+        const rankCap =
+          stats.codeforces.rank.charAt(0).toUpperCase() +
+          stats.codeforces.rank.slice(1);
+        stats.codeforces.badge = `${rankCap} · Rating ${stats.codeforces.rating} (Max ${stats.codeforces.maxRating})`;
+        stats.sources.codeforces = "live";
       }
     }
 
-    const cfStatusRes = await fetch("https://codeforces.com/api/user.status?handle=Mayank004", {
-      next: { revalidate: 3600 },
-    });
-
     if (cfStatusRes.ok) {
-      const cfStatus = await cfStatusRes.json();
+      const cfStatus: CodeforcesStatusResponse = await cfStatusRes.json();
       if (cfStatus.status === "OK" && Array.isArray(cfStatus.result)) {
-        const okSubs = cfStatus.result.filter((s: any) => s.verdict === "OK");
-        const uniqueSolved = new Set(okSubs.map((s: any) => `${s.problem.contestId}-${s.problem.index}`));
+        const uniqueSolved = new Set(
+          cfStatus.result
+            .filter(
+              (s) =>
+                s.verdict === "OK" &&
+                s.problem?.contestId !== undefined &&
+                s.problem?.index !== undefined
+            )
+            .map((s) => `${s.problem?.contestId}-${s.problem?.index}`)
+        );
         if (uniqueSolved.size > 0) {
           stats.codeforces.solved = uniqueSolved.size;
         }
+      }
+    }
+
+    if (cfRatingRes.ok) {
+      const cfRating: CodeforcesRatingResponse = await cfRatingRes.json();
+      if (cfRating.status === "OK" && Array.isArray(cfRating.result)) {
+        stats.codeforces.contests = cfRating.result.length;
       }
     }
   } catch (e) {

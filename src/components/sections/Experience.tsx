@@ -99,7 +99,7 @@ export function Experience() {
           <div className="space-y-4 max-w-2xl">
             <h2
               ref={headingRef}
-              className="font-syne text-4xl md:text-6xl font-bold tracking-tighter uppercase"
+              className="font-syne text-4xl md:text-6xl font-bold tracking-tight uppercase"
             >
               Experience
             </h2>
@@ -117,12 +117,12 @@ export function Experience() {
           {EXPERIENCES.map((exp) => (
             <div
               key={exp.id}
-              className="group border-b border-border py-10 md:py-14 relative overflow-hidden transition-all duration-500 hover:px-6 -mx-6 px-6"
+              className="group border-b border-border py-10 md:py-14 relative overflow-hidden transition-colors duration-500 px-2 md:px-4"
             >
               {/* Hover background sweep */}
               <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12">
+              <div className="relative z-10 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 transition-transform duration-500 group-hover:translate-x-2">
 
                 {/* ── Left: meta + content ── */}
                 <div className="flex flex-col gap-6">
@@ -132,7 +132,7 @@ export function Experience() {
                     <p className="font-mono text-xs md:text-sm tracking-[0.2em] uppercase text-foreground font-bold mb-1">
                       {exp.location}
                     </p>
-                    <h3 className="font-syne text-3xl md:text-5xl font-extrabold tracking-tighter leading-none mb-1 text-foreground">
+                    <h3 className="font-sans text-3xl md:text-5xl font-bold tracking-tight leading-none mb-1 text-foreground">
                       {exp.company}
                     </h3>
                     <p className="text-xl md:text-2xl font-serif italic text-primary">
@@ -142,7 +142,7 @@ export function Experience() {
 
                   {/* ── Grouped projects with headings ── */}
                   {exp.projects ? (
-                    <div className="flex flex-col gap-6 max-w-8xl">
+                    <div className="flex flex-col gap-6">
                       {exp.projects.map((project, pIdx) => (
                         <div key={pIdx} className="flex flex-col gap-2">
                           {/* Project heading */}
@@ -166,7 +166,7 @@ export function Experience() {
                     </div>
                   ) : (
                     /* ── Flat bullets (other experiences) ── */
-                    <ul className="flex flex-col gap-3 md:gap-4 max-w-8xl">
+                    <ul className="flex flex-col gap-3 md:gap-4">
                       {exp.bullets?.map((bullet, idx) => (
                         <li key={idx} className="flex gap-4 items-start group/bullet">
                           <span className="shrink-0 mt-[7px] w-1 h-1 rounded-full bg-muted-foreground/40 group-hover/bullet:bg-foreground transition-colors duration-300" />

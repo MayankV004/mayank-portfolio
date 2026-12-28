@@ -1,5 +1,5 @@
-import { useEffect, RefObject } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
+import { useEffect, useRef, RefObject } from "react";
+import { gsap } from "@/lib/gsap";
 
 interface ParallaxOptions {
   yPercent?: number;
@@ -49,7 +49,7 @@ export function useParallax<T extends HTMLElement>(
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [ref, triggerRef, yPercent, xPercent, scrub, start, end, invalidateOnRefresh]);
 }
 
 /**
@@ -68,12 +68,17 @@ export function useMultiParallax(
     invalidateOnRefresh = true,
   } = options;
 
+  const itemsRef = useRef(items);
+  useEffect(() => {
+    itemsRef.current = items;
+  });
+
   useEffect(() => {
     const trigger = triggerRef.current;
     if (!trigger) return;
 
     const ctx = gsap.context(() => {
-      items.forEach(({ ref, yPercent }) => {
+      itemsRef.current.forEach(({ ref, yPercent }) => {
         const el = ref.current;
         if (!el) return;
         gsap.to(el, {
@@ -85,5 +90,5 @@ export function useMultiParallax(
     });
 
     return () => ctx.revert();
-  }, []);
+  }, [triggerRef, scrub, start, end, invalidateOnRefresh]);
 }

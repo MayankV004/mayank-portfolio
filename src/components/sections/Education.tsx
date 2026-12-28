@@ -20,8 +20,8 @@ export function Education() {
   );
 
   return (
-    <section ref={sectionRef} id="education" className="bg-background relative overflow-hidden">
-      <div className="container px-4 md:px-12 mx-auto max-w-8xl relative z-10">
+    <section ref={sectionRef} id="education" className="py-24 md:py-32 bg-background relative overflow-hidden">
+      <div className="container px-4 md:px-12 mx-auto relative z-10">
         
         {/* Section Header */}
         <div className="flex items-center gap-4 mb-20 text-muted-foreground/50">
@@ -71,7 +71,7 @@ export function Education() {
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground mb-2">Academic Performance</p>
               <div className="inline-flex items-center gap-3 px-4 py-3 bg-primary/10 border border-primary/20 rounded-sm shadow-[0_0_15px_rgba(0,255,135,0.15)]">
-                <span className="font-syne font-bold text-3xl text-primary leading-none">8.92</span>
+                <span className="font-syne font-bold text-3xl text-primary leading-none">8.88</span>
                 <span className="font-mono text-sm text-primary/80">/10.0 CGPA</span>
               </div>
             </div>

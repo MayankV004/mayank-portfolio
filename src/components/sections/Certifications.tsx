@@ -32,7 +32,7 @@ const CERTIFICATIONS = [
     organization: "LeetCode",
     date: "2024 - Present",
     icon: <Terminal className="w-6 h-6" />,
-    description: "Actively solving daily on LeetCode — 304+ problems solved (115 Easy, 156 Medium, 33 Hard) in Java and Python; earned 100 Days Badge 2024 for sustained consistency.",
+    description: "Actively solving algorithmic problems on LeetCode in Java and Python; earned the 100 Days Badge 2024 for sustained consistency. See live stats in Coding Profiles above.",
   }
 ];
 

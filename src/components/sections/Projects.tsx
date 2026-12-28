@@ -89,7 +89,7 @@ const PROJECTS = [
       "k6",
     ],
     date: "Jul – Aug 2026",
-    link: "https://github.com/MayankV004/distribute-rate-limiter",
+    link: "#",
     github: "https://github.com/MayankV004/distribute-rate-limiter",
   },
   {
@@ -126,30 +126,6 @@ const PROJECTS = [
   },
   {
     id: "05",
-    title: "Origyn",
-    subtitle: "Blockchain Document Verification",
-    description:
-      "Built a document-verification system to make invoice and receipt forgery instantly detectable, giving recipients cryptographic proof of authenticity without relying on a third-party notary.",
-    details: [
-      "Custom Blockchain & Merkle Tree: Fingerprinted each document via composite SHA-256 hash (filename + raw bytes + extracted PDF text) and anchored it into a dedicated blockchain microservice that batch-seals blocks at 10 transactions or every 5 seconds, with Redis persisting chain state across restarts for zero-dependency tamper detection.",
-      "Real-Time, Rate-Limited Architecture: Decoupled the blockchain node from the API layer into independently-scaling Docker services behind Nginx rate limiting (5 req/s upload, 30 req/s API); broadcast verification events via WebSocket + Redis Pub/Sub for admin monitoring.",
-    ],
-    tags: [
-      "Python",
-      "FastAPI",
-      "Next.js",
-      "PostgreSQL",
-      "Redis",
-      "Docker",
-      "Nginx",
-      "Cloudflare R2",
-    ],
-    date: "Feb – Mar 2025",
-    link: "#",
-    github: "https://github.com/MayankV004/blockchain-receipt-verification",
-  },
-  {
-    id: "06",
     title: "Pluto",
     subtitle: "AI-Powered Frontend Builder",
     description:
@@ -173,6 +149,30 @@ const PROJECTS = [
     link: "#",
     github: "https://github.com/MayankV004/pluto",
   },
+  {
+    id: "06",
+    title: "Origyn",
+    subtitle: "Blockchain Document Verification",
+    description:
+      "Built a document-verification system to make invoice and receipt forgery instantly detectable, giving recipients cryptographic proof of authenticity without relying on a third-party notary.",
+    details: [
+      "Custom Blockchain & Merkle Tree: Fingerprinted each document via composite SHA-256 hash (filename + raw bytes + extracted PDF text) and anchored it into a dedicated blockchain microservice that batch-seals blocks at 10 transactions or every 5 seconds, with Redis persisting chain state across restarts for zero-dependency tamper detection.",
+      "Real-Time, Rate-Limited Architecture: Decoupled the blockchain node from the API layer into independently-scaling Docker services behind Nginx rate limiting (5 req/s upload, 30 req/s API); broadcast verification events via WebSocket + Redis Pub/Sub for admin monitoring.",
+    ],
+    tags: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "PostgreSQL",
+      "Redis",
+      "Docker",
+      "Nginx",
+      "Cloudflare R2",
+    ],
+    date: "Feb – Mar 2025",
+    link: "#",
+    github: "https://github.com/MayankV004/blockchain-receipt-verification",
+  },
 ] as const;
 
 type Project = (typeof PROJECTS)[number];
@@ -186,47 +186,89 @@ function ProjectPopup({
 }) {
   const backdropRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const isClosingRef = useRef(false);
+  const titleId = `project-dialog-title-${project.id}`;
 
-  // Enter animation
+  const close = useCallback(() => {
+    if (isClosingRef.current) return;
+    isClosingRef.current = true;
+    const tl = gsap.timeline({ onComplete: onClose });
+    tl.to(cardRef.current, {
+      opacity: 0,
+      y: 24,
+      scale: 0.97,
+      duration: 0.25,
+      ease: "power3.in",
+    }).to(backdropRef.current, { opacity: 0, duration: 0.16 }, "-=0.1");
+  }, [onClose]);
+
   useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeButtonRef.current?.focus();
+
     const tl = gsap.timeline();
     tl.fromTo(
       backdropRef.current,
       { opacity: 0 },
-      { opacity: 1, duration: 0.3, ease: "power2.out" },
+      { opacity: 1, duration: 0.25, ease: "power2.out" }
     ).fromTo(
       cardRef.current,
-      { opacity: 0, y: 48, scale: 0.95 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" },
-      "-=0.15",
+      { opacity: 0, y: 40, scale: 0.96 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "expo.out" },
+      "-=0.12"
     );
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
 
-  const close = useCallback(() => {
-    const tl = gsap.timeline({ onComplete: onClose });
-    tl.to(cardRef.current, { opacity: 0, y: 24, scale: 0.97, duration: 0.28, ease: "power3.in" })
-      .to(backdropRef.current, { opacity: 0, duration: 0.18 }, "-=0.1");
-  }, [onClose]);
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        close();
+        return;
+      }
 
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => e.key === "Escape" && close();
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
+      if (e.key === "Tab" && cardRef.current) {
+        const focusable = Array.from(
+          cardRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )
+        );
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+      previouslyFocused?.focus();
+    };
   }, [close]);
 
   return createPortal(
     <div
       ref={backdropRef}
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 md:p-10"
-      style={{ backgroundColor: "rgba(0,0,0,0.8)", backdropFilter: "blur(8px)" }}
+      className="fixed inset-0 z-[9990] flex items-center justify-center p-4 md:p-10 bg-background/80 backdrop-blur-md"
       onClick={close}
     >
       <div
         ref={cardRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-[#0e0e0e] border border-white/8 shadow-[0_32px_80px_rgba(0,0,0,0.7)]"
+        className="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl bg-card text-card-foreground border border-border shadow-[0_32px_80px_rgba(0,0,0,0.55)]"
         style={{ scrollbarWidth: "none" }}
       >
         {/* ── Gradient accent bar at top ── */}
@@ -234,98 +276,83 @@ function ProjectPopup({
 
         {/* ── Ambient glow ── */}
         <div
-          className="absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-40 rounded-full opacity-20 blur-3xl pointer-events-none"
-          style={{ background: "radial-gradient(ellipse, rgba(255,255,255,0.25) 0%, transparent 70%)" }}
+          className="absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-40 rounded-full opacity-15 blur-3xl pointer-events-none bg-primary"
         />
 
         {/* Close button */}
         <button
+          ref={closeButtonRef}
+          type="button"
           onClick={close}
-          aria-label="Close"
-          className="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center transition-all duration-200 hover:scale-110"
+          aria-label="Close project details"
+          className="absolute top-5 right-5 z-10 w-8 h-8 rounded-full bg-secondary hover:bg-secondary/80 border border-border flex items-center justify-center transition-all duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <X className="w-3.5 h-3.5 text-zinc-400" />
+          <X className="w-3.5 h-3.5 text-muted-foreground" />
         </button>
 
         <div className="p-7 md:p-9 flex flex-col gap-7">
-
           {/* ── Header ── */}
-          <div className="flex items-start gap-5">
-            {/* Big project number */}
-            <span
-              className="font-syne font-black text-5xl md:text-6xl leading-none select-none"
-              style={{ color: "rgba(255,255,255,0.06)" }}
-            >
+          <div className="flex items-start gap-5 pr-8">
+            <span className="font-syne font-black text-5xl md:text-6xl leading-none select-none text-foreground/10">
               {project.id}
             </span>
             <div className="pt-1">
-              <span className="font-mono text-[9px] tracking-[0.28em] uppercase text-zinc-500 mb-1.5 block">
+              <span className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-1.5 block">
                 Project {project.id}
               </span>
-              <h2 className="font-syne text-2xl md:text-[1.75rem] font-black text-white leading-tight">
+              <h2
+                id={titleId}
+                className="font-syne text-2xl md:text-[1.75rem] font-black text-foreground leading-tight"
+              >
                 {project.title}
               </h2>
-              <p className="font-mono text-[11px] tracking-widest uppercase mt-1"
-                style={{ color: "rgba(200,200,200,0.45)" }}>
+              <p className="font-mono text-[11px] tracking-widest uppercase mt-1 text-muted-foreground">
                 {project.subtitle}
               </p>
             </div>
           </div>
 
-          {/* ── Divider ── */}
-          <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
           {/* ── Tech Stack ── */}
           <div>
-            <p className="font-mono text-[9px] tracking-[0.28em] uppercase text-zinc-500 mb-3">
+            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-3">
               Tech Stack
             </p>
             <div className="flex flex-wrap gap-2">
-              {project.tags.map((tag, i) => {
-                // Cycle through accent tones
-                const accents = [
-                  "border-white/20 text-white/80 bg-white/5",
-                  "border-zinc-600/40 text-zinc-300 bg-zinc-800/40",
-                  "border-white/15 text-white/70 bg-white/[0.04]",
-                ];
-                return (
-                  <span
-                    key={tag}
-                    className={`font-mono text-[11px] px-3 py-1.5 rounded-lg border transition-all duration-200 hover:scale-105 hover:brightness-125 ${accents[i % accents.length]}`}
-                  >
-                    {tag}
-                  </span>
-                );
-              })}
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="font-mono text-[11px] px-3 py-1.5 rounded-lg border border-border bg-secondary/50 text-foreground/85 transition-colors duration-200 hover:border-primary/40"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
           </div>
 
           {/* ── Key Details ── */}
           <div>
-            <p className="font-mono text-[9px] tracking-[0.28em] uppercase text-zinc-500 mb-4">
+            <p className="font-mono text-[10px] tracking-[0.28em] uppercase text-muted-foreground mb-4">
               Key Details
             </p>
             <ul className="flex flex-col gap-3">
               {project.details.map((d, i) => (
                 <li key={i} className="flex gap-4 items-start">
-                  {/* Numbered accent circle */}
-                  <span
-                    className="shrink-0 w-5 h-5 rounded-full border border-primary/30 bg-primary/10 flex items-center justify-center font-mono text-[9px] text-primary mt-0.5"
-                  >
+                  <span className="shrink-0 w-5 h-5 rounded-full border border-primary/30 bg-primary/10 flex items-center justify-center font-mono text-[10px] text-primary mt-0.5">
                     {i + 1}
                   </span>
-                  <p className="text-sm text-zinc-300 leading-relaxed">{d}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{d}</p>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* ── Divider ── */}
-          <div className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+          <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
           {/* ── Footer: date + links ── */}
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest uppercase text-zinc-600">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <span className="font-mono text-[10px] tracking-widest uppercase text-muted-foreground">
               {project.date}
             </span>
             <div className="flex items-center gap-3">
@@ -334,7 +361,7 @@ function ProjectPopup({
                   href={project.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-primary/50 font-mono text-xs text-zinc-300 hover:text-primary transition-all duration-200"
+                  className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-secondary hover:bg-secondary/80 border border-border hover:border-primary/50 font-mono text-xs text-foreground hover:text-primary transition-all duration-200"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   Live Site
@@ -346,7 +373,17 @@ function ProjectPopup({
                 rel="noopener noreferrer"
                 className="group flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 hover:shadow-[0_0_20px_rgba(0,255,135,0.35)] font-mono text-xs font-semibold transition-all duration-200"
               >
-                <svg className="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  className="w-3.5 h-3.5"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
                   <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
                   <path d="M9 18c-4.51 2-5-2-7-2" />
                 </svg>
@@ -355,17 +392,13 @@ function ProjectPopup({
               </a>
             </div>
           </div>
-
         </div>
       </div>
     </div>,
-    document.body,
+    document.body
   );
 }
 
-/* ─────────────────────────────────────────────
-   Main Section
-───────────────────────────────────────────── */
 export function Projects() {
   const containerRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -374,10 +407,8 @@ export function Projects() {
   useParallax(
     headingRef as React.RefObject<HTMLElement>,
     { yPercent: -15, scrub: 1, start: "top bottom", end: "bottom top" },
-    containerRef as React.RefObject<HTMLElement>,
+    containerRef as React.RefObject<HTMLElement>
   );
-
-
 
   return (
     <>
@@ -412,18 +443,23 @@ export function Projects() {
                 tabIndex={0}
                 aria-label={`View ${project.title} details`}
                 onClick={() => setActiveProject(project)}
-                onKeyDown={(e) => e.key === "Enter" && setActiveProject(project)}
-                className="group cursor-pointer border-b border-border py-8 md:py-12 transition-all duration-500 hover:px-6 -mx-6 px-6 relative overflow-hidden"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setActiveProject(project);
+                  }
+                }}
+                className="group cursor-pointer border-b border-border py-8 md:py-12 px-2 md:px-4 relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {/* Background hover sweep */}
                 <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out" />
 
-                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-                  <div className="flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8 flex-1">
+                <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6 transition-transform duration-500 group-hover:translate-x-2">
+                  <div className="flex flex-col md:flex-row md:items-baseline gap-4 md:gap-8 flex-1 min-w-0">
                     <span className="font-mono text-muted-foreground/40 text-xl md:text-5xl font-light transition-colors group-hover:text-primary">
                       {project.id}
                     </span>
-                    <div className="space-y-2">
+                    <div className="space-y-2 min-w-0">
                       <h3 className="font-syne text-3xl md:text-5xl font-bold transition-colors">
                         {project.title}
                       </h3>
@@ -464,7 +500,6 @@ export function Projects() {
         </div>
       </section>
 
-      {/* Portal popup */}
       {activeProject && (
         <ProjectPopup
           project={activeProject}

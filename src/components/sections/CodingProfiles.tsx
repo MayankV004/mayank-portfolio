@@ -8,79 +8,18 @@ import {
   Award,
   CheckCircle2,
   Globe,
-  Flame,
-  Trophy
+  Trophy,
 } from "lucide-react";
 import {
   SiLeetcode,
   SiGeeksforgeeks,
-  SiCodeforces
+  SiCodeforces,
 } from "react-icons/si";
 import { NumberCounter } from "@/components/ui/NumberCounter";
-
-interface LiveStatsData {
-  leetcode: {
-    totalSolved: number;
-    easySolved: number;
-    easyTotal: number;
-    mediumSolved: number;
-    mediumTotal: number;
-    hardSolved: number;
-    hardTotal: number;
-    contestRating: number;
-    globalRank: number;
-    topPercentage: number;
-    badge: string;
-  };
-  codeforces: {
-    rating: number;
-    maxRating: number;
-    rank: string;
-    maxRank: string;
-    solved: number;
-    contests: number;
-    badge: string;
-  };
-  geeksforgeeks: {
-    score: number;
-    solved: number;
-    instituteRank: number;
-    streak?: number;
-    badge: string;
-  };
-  updatedAt?: string;
-}
-
-const DEFAULT_STATS: LiveStatsData = {
-  leetcode: {
-    totalSolved: 468,
-    easySolved: 140,
-    easyTotal: 958,
-    mediumSolved: 272,
-    mediumTotal: 2095,
-    hardSolved: 56,
-    hardTotal: 960,
-    contestRating: 1633,
-    globalRank: 231640,
-    topPercentage: 20,
-    badge: "Rating 1633 · Top 20%",
-  },
-  codeforces: {
-    rating: 942,
-    maxRating: 992,
-    rank: "newbie",
-    maxRank: "newbie",
-    solved: 12,
-    contests: 15,
-    badge: "Newbie · Rating 942 (Max 992)",
-  },
-  geeksforgeeks: {
-    score: 90,
-    solved: 22,
-    instituteRank: 246,
-    badge: "Institute Rank #246",
-  },
-};
+import {
+  CodingStatsData,
+  DEFAULT_CODING_STATS,
+} from "@/lib/coding-stats";
 
 interface ProfileListItem {
   id: string;
@@ -89,9 +28,9 @@ interface ProfileListItem {
   link: string;
   icon: React.ReactNode;
   badge: string;
+  sourceLabel?: string;
   stats: { label: string; value: number; suffix?: string; prefix?: string }[];
   difficultyBreakdown?: { label: string; solved: number; total: number }[];
-  tags: string[];
 }
 
 export function CodingProfiles() {
@@ -99,30 +38,38 @@ export function CodingProfiles() {
   const headingRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<(HTMLAnchorElement | null)[]>([]);
 
-  const [liveStats, setLiveStats] = useState<LiveStatsData>(DEFAULT_STATS);
-  const [mounted, setMounted] = useState(false);
+  const [liveStats, setLiveStats] = useState<CodingStatsData>(
+    DEFAULT_CODING_STATS
+  );
 
   useEffect(() => {
-    setMounted(true);
+    let active = true;
     async function fetchLiveStats() {
       try {
         const res = await fetch("/api/coding-stats");
-        if (res.ok) {
-          const data: LiveStatsData = await res.json();
-          setLiveStats((prev) => ({
-            ...prev,
-            ...data,
-            geeksforgeeks: {
-              ...prev.geeksforgeeks,
-              ...(data.geeksforgeeks || {}),
-            },
-          }));
-        }
+        if (!res.ok) return;
+        const data: CodingStatsData = await res.json();
+        if (!active) return;
+        setLiveStats((prev) => ({
+          ...prev,
+          ...data,
+          geeksforgeeks: {
+            ...prev.geeksforgeeks,
+            ...(data.geeksforgeeks ?? {}),
+          },
+          sources: {
+            ...prev.sources,
+            ...(data.sources ?? {}),
+          },
+        }));
       } catch (err) {
         console.warn("Using baseline stats fallback:", err);
       }
     }
     fetchLiveStats();
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -172,10 +119,30 @@ export function CodingProfiles() {
     liveStats.geeksforgeeks.solved +
     liveStats.codeforces.solved;
 
+  const hasAnyLive =
+    liveStats.sources.leetcode === "live" ||
+    liveStats.sources.codeforces === "live";
+
   const OVERALL_KPIS = [
-    { label: "Total Solved", value: grandTotalSolved, suffix: "+", icon: <CheckCircle2 className="w-4 h-4 text-foreground/80" /> },
-    { label: "LeetCode Rating", value: liveStats.leetcode.contestRating, suffix: "", icon: <Trophy className="w-4 h-4 text-foreground/80" /> },
-    { label: "Active Platforms", value: 3, suffix: "", icon: <Globe className="w-4 h-4 text-foreground/80" /> }  ];
+    {
+      label: "Total Solved",
+      value: grandTotalSolved,
+      suffix: "+",
+      icon: <CheckCircle2 className="w-4 h-4 text-foreground/80" />,
+    },
+    {
+      label: "LeetCode Rating",
+      value: liveStats.leetcode.contestRating,
+      suffix: "",
+      icon: <Trophy className="w-4 h-4 text-foreground/80" />,
+    },
+    {
+      label: "Active Platforms",
+      value: 3,
+      suffix: "",
+      icon: <Globe className="w-4 h-4 text-foreground/80" />,
+    },
+  ];
 
   const PROFILES: ProfileListItem[] = [
     {
@@ -188,14 +155,30 @@ export function CodingProfiles() {
       stats: [
         { label: "Solved", value: liveStats.leetcode.totalSolved, suffix: "" },
         { label: "Rating", value: liveStats.leetcode.contestRating, suffix: "" },
-        { label: "Global Rank", value: liveStats.leetcode.topPercentage, prefix: "Top ", suffix: "%" },
+        {
+          label: "Contest Percentile",
+          value: liveStats.leetcode.topPercentage,
+          prefix: "Top ",
+          suffix: "%",
+        },
       ],
       difficultyBreakdown: [
-        { label: "Easy", solved: liveStats.leetcode.easySolved, total: liveStats.leetcode.easyTotal },
-        { label: "Medium", solved: liveStats.leetcode.mediumSolved, total: liveStats.leetcode.mediumTotal },
-        { label: "Hard", solved: liveStats.leetcode.hardSolved, total: liveStats.leetcode.hardTotal },
+        {
+          label: "Easy",
+          solved: liveStats.leetcode.easySolved,
+          total: liveStats.leetcode.easyTotal,
+        },
+        {
+          label: "Medium",
+          solved: liveStats.leetcode.mediumSolved,
+          total: liveStats.leetcode.mediumTotal,
+        },
+        {
+          label: "Hard",
+          solved: liveStats.leetcode.hardSolved,
+          total: liveStats.leetcode.hardTotal,
+        },
       ],
-      tags: ["DSA", "DP", "Graphs"],
     },
     {
       id: "geeksforgeeks",
@@ -204,12 +187,16 @@ export function CodingProfiles() {
       link: "https://www.geeksforgeeks.org/profile/streamliner?tab=overview",
       icon: <SiGeeksforgeeks className="w-6 h-6 text-[#2F8D46]" />,
       badge: liveStats.geeksforgeeks.badge,
+      sourceLabel: "Snapshot",
       stats: [
         { label: "Score", value: liveStats.geeksforgeeks.score, suffix: "" },
         { label: "Solved", value: liveStats.geeksforgeeks.solved, suffix: "" },
-        { label: "Institute Rank", value: liveStats.geeksforgeeks.instituteRank, prefix: "#" },
+        {
+          label: "Institute Rank",
+          value: liveStats.geeksforgeeks.instituteRank,
+          prefix: "#",
+        },
       ],
-      tags: ["Java", "C++", "DSA"],
     },
     {
       id: "codeforces",
@@ -223,7 +210,6 @@ export function CodingProfiles() {
         { label: "Max Rating", value: liveStats.codeforces.maxRating, suffix: "" },
         { label: "CP Solved", value: liveStats.codeforces.solved, suffix: "" },
       ],
-      tags: ["Java", "CP", "Math"],
     },
   ];
 
@@ -242,29 +228,24 @@ export function CodingProfiles() {
           <h2 className="font-syne text-5xl md:text-6xl font-bold tracking-tighter uppercase mb-4 text-foreground">
             Coding Profiles
           </h2>
-          <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6"></div>
+          <div className="h-[1px] w-full max-w-[200px] bg-primary shadow-[0_0_8px_rgba(0,255,135,0.4)] mb-6" />
           <p className="text-muted-foreground text-lg md:text-xl max-w-2xl font-sans">
-            Passionate about problem solving and competitive programming. Live metrics synced automatically.
+            {hasAnyLive
+              ? "Passionate about problem solving and competitive programming. LeetCode and Codeforces metrics synced live; GeeksforGeeks shown as a snapshot."
+              : "Passionate about problem solving and competitive programming. Displaying latest saved profile metrics."}
           </p>
 
           {/* Aggregated KPI Summary Row */}
-          <div className="grid grid-cols-3 gap-4 mt-8 w-full max-w-4xl">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8 w-full max-w-4xl">
             {OVERALL_KPIS.map((kpi, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-3.5 p-4 bg-transparent border-none"
+                className="flex items-center justify-center sm:justify-start gap-3.5 p-4 bg-transparent border-none"
               >
-                <div className="p-2 bg-secondary border-none">
-                  {kpi.icon}
-                </div>
+                <div className="p-2 bg-secondary rounded-sm">{kpi.icon}</div>
                 <div className="text-left">
                   <div className="text-xl md:text-2xl font-bold font-mono text-foreground flex items-center">
-                    
-                    {mounted ? (
-                      <NumberCounter value={kpi.value} duration={1.5} />
-                    ) : (
-                      <span>{kpi.value}</span>
-                    )}
+                    <NumberCounter value={kpi.value} duration={1.5} />
                     <span>{kpi.suffix}</span>
                   </div>
                   <div className="text-xs text-muted-foreground font-sans">
@@ -276,7 +257,7 @@ export function CodingProfiles() {
           </div>
         </div>
 
-        {/* Unordered List Channel Rows */}
+        {/* Profile Rows */}
         <ul className="flex flex-col border-t border-border">
           {PROFILES.map((profile, idx) => (
             <li key={profile.id} className="border-b border-border last:border-b-0">
@@ -287,7 +268,7 @@ export function CodingProfiles() {
                 href={profile.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group/row relative flex flex-col md:flex-row md:items-center justify-between gap-6 py-6 md:py-8 overflow-hidden transition-colors duration-300 px-4 -mx-4"
+                className="group/row relative flex flex-col md:flex-row md:items-center justify-between gap-6 py-6 md:py-8 overflow-hidden transition-colors duration-300 px-2 md:px-4"
               >
                 {/* Hover sweep background effect */}
                 <div className="absolute inset-0 bg-primary/5 translate-y-full group-hover/row:translate-y-0 transition-transform duration-300 ease-out pointer-events-none" />
@@ -297,18 +278,21 @@ export function CodingProfiles() {
                   <span className="hidden sm:inline font-mono text-xs text-muted-foreground w-6 shrink-0">
                     0{idx + 1}
                   </span>
-                  <div className="p-2.5 border-none shrink-0">
-                    {profile.icon}
-                  </div>
+                  <div className="p-2.5 shrink-0">{profile.icon}</div>
                   <div className="flex flex-col">
                     <div className="flex items-center gap-3 flex-wrap">
                       <span className="font-syne text-xl md:text-2xl font-bold tracking-tight text-foreground">
                         {profile.platform}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono bg-secondary text-secondary-foreground border-none">
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono bg-secondary text-secondary-foreground">
                         <Award className="w-3 h-3 text-muted-foreground" />
                         {profile.badge}
                       </span>
+                      {profile.sourceLabel && (
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground border border-border px-2 py-0.5 rounded-sm">
+                          {profile.sourceLabel}
+                        </span>
+                      )}
                     </div>
                     <span className="text-xs md:text-sm font-mono text-muted-foreground mt-0.5">
                       {profile.username}
@@ -316,7 +300,7 @@ export function CodingProfiles() {
                   </div>
                 </div>
 
-                {/* Middle: Live Stats & Difficulty Distribution */}
+                {/* Middle: Stats & Difficulty Distribution */}
                 <div className="relative z-10 flex flex-wrap items-center gap-6 md:gap-8">
                   <div className="flex items-center gap-4 sm:gap-6 font-mono text-xs md:text-sm">
                     {profile.stats.map((st, sIdx) => (
@@ -326,12 +310,8 @@ export function CodingProfiles() {
                         </span>
                         <span className="font-bold text-foreground">
                           <span>{st.prefix ?? ""}</span>
-                          {mounted ? (
-                            <NumberCounter value={st.value} duration={1.5} />
-                          ) : (
-                            <span>{st.value}</span>
-                          )}
-                          <span>{st.suffix}</span>
+                          <NumberCounter value={st.value} duration={1.5} />
+                          <span>{st.suffix ?? ""}</span>
                         </span>
                       </div>
                     ))}
@@ -341,19 +321,29 @@ export function CodingProfiles() {
                   {profile.id === "leetcode" && profile.difficultyBreakdown && (
                     <div className="hidden xl:flex items-center gap-3 border-l border-border pl-6">
                       {profile.difficultyBreakdown.map((diff, dIdx) => {
-                        const percentage = diff.total > 0 ? Math.round((diff.solved / diff.total) * 100) : 0;
+                        const percentage =
+                          diff.total > 0
+                            ? Math.round((diff.solved / diff.total) * 100)
+                            : 0;
                         return (
                           <div key={dIdx} className="flex flex-col w-20">
                             <div className="flex justify-between text-[11px] font-mono text-muted-foreground mb-1">
                               <span>{diff.label}</span>
-                              <span className="text-foreground font-semibold">{diff.solved}</span>
+                              <span className="text-foreground font-semibold">
+                                {diff.solved}
+                              </span>
                             </div>
                             <div className="h-1 w-full bg-secondary overflow-hidden">
                               <motion.div
                                 className="h-full bg-foreground/80"
                                 initial={{ width: 0 }}
-                                animate={{ width: `${percentage}%` }}
-                                transition={{ duration: 1, delay: dIdx * 0.15, ease: "easeOut" }}
+                                whileInView={{ width: `${percentage}%` }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{
+                                  duration: 1,
+                                  delay: dIdx * 0.15,
+                                  ease: "easeOut",
+                                }}
                               />
                             </div>
                           </div>
@@ -378,6 +368,3 @@ export function CodingProfiles() {
     </section>
   );
 }
-
-
-
